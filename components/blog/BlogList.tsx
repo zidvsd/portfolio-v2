@@ -1,21 +1,12 @@
 "use client"
-import dynamic from "next/dynamic"
 import { Blog } from "@/lib/types/blog"
+import BlogCard from "./BlogCard"
 import { Button } from "../ui/button"
 import { EmptyState } from "../EmptyState"
 import BlogHero from "./BlogHero"
 import { MagnifyingGlassIcon } from "@phosphor-icons/react"
 import { useBlogFilters } from "@/hooks/useBlogFilters"
 import { BlogFilterBar } from "./BlogFilterBar"
-import StaggerWrapper from "../motion/StaggerWrapper"
-import { StaggerItem } from "../motion/StaggerItem"
-
-const BlogCard = dynamic(() => import("./BlogCard"), {
-  loading: () => (
-    <div className="h-100 w-full animate-pulse rounded-xl border border-border bg-muted/20" />
-  ),
-  ssr: true,
-})
 
 interface BlogDataProps {
   blogData: Blog[]
@@ -56,13 +47,17 @@ export default function BlogList({ blogData }: BlogDataProps) {
         <BlogHero blogHero={heroBlog} recentBlogs={blogData.slice(1, 5)} />
       )}
 
-      <StaggerWrapper className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {filteredBlogs.slice(0, visibleCount).map((blog) => (
-          <StaggerItem key={blog._id}>
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {filteredBlogs.slice(0, visibleCount).map((blog, i) => (
+          <div
+            key={blog._id}
+            className="animate-fade-up"
+            style={{ "--i": i % 6 } as React.CSSProperties}
+          >
             <BlogCard blog={blog} />
-          </StaggerItem>
+          </div>
         ))}
-      </StaggerWrapper>
+      </div>
 
       {/* Load more content button */}
       {visibleCount < filteredBlogs.length && (

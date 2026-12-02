@@ -6,8 +6,6 @@ import { Blog } from "@/lib/types/blog"
 import { Card, CardContent, CardFooter, CardHeader } from "../ui/card"
 import { ClockIcon, CalendarIcon } from "@phosphor-icons/react"
 import SidebarBlogCard from "./SidebarBlogCard"
-import { StaggerItem } from "../motion/StaggerItem"
-import StaggerWrapper from "../motion/StaggerWrapper"
 interface BlogHeroProps {
   blogHero: Blog
   recentBlogs: Blog[]
@@ -83,13 +81,17 @@ export default function BlogHero({ blogHero, recentBlogs }: BlogHeroProps) {
           <hr className="w-full border-border" />
         </div>
 
-        <StaggerWrapper className="flex flex-col gap-1">
-          {recentBlogs.map((blog) => (
-            <StaggerItem key={blog._id}>
+        <div className="flex flex-col gap-1">
+          {recentBlogs.map((blog, i) => (
+            <div
+              key={blog._id}
+              className="animate-fade-up"
+              style={{ "--i": i } as React.CSSProperties}
+            >
               <SidebarBlogCard blog={blog} />
-            </StaggerItem>
+            </div>
           ))}
-        </StaggerWrapper>
+        </div>
       </div>
     </div>
   )
