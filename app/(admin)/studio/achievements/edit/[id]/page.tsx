@@ -8,7 +8,6 @@ import AchievementForm from "@/components/forms/AchievementForm"
 import { Spinner } from "@/components/ui/spinner"
 import { fetchAchievementForEdit } from "./actions"
 import { Achievement } from "@/lib/types/achievement"
-import { revalidateAchievements } from "./actions"
 export default function EditAchievementPage() {
   const { id } = useParams()
   const router = useRouter()
@@ -44,11 +43,8 @@ export default function EditAchievementPage() {
 
       if (response.status === 200) {
         toast.success("Achievement updated successfully!", { id: toastId })
-        await revalidateAchievements()
-        setTimeout(() => {
-          router.push("/studio/achievements")
-          router.refresh()
-        }, 1500)
+        router.push("/studio/achievements")
+        router.refresh()
       }
     } catch (error) {
       const err = error as AxiosError<{ message: string }>

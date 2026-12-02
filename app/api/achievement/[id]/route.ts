@@ -2,6 +2,7 @@ import { NextResponse, NextRequest } from "next/server"
 import { connectDb } from "@/lib/db"
 import { supabaseAdmin } from "@/lib/supabase/admin"
 import { Achievements } from "@/models/Achievements"
+import { revalidateTag } from "next/cache"
 
 export async function PATCH(
   req: NextRequest,
@@ -67,6 +68,7 @@ export async function PATCH(
         { status: 404 }
       )
 
+    revalidateTag("achievements", { expire: 0 })
     return NextResponse.json(updated, { status: 200 })
   } catch (error: any) {
     console.error("PATCH ACHIEVEMENT ERROR:", error)
@@ -112,6 +114,7 @@ export async function DELETE(
     }
 
     await Achievements.findByIdAndDelete(id)
+    revalidateTag("achievements", { expire: 0 })
 
     return NextResponse.json(
       { success: true, message: "Achievement and image deleted successfully" },

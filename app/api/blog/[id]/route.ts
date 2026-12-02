@@ -2,6 +2,7 @@ import { NextResponse, NextRequest } from "next/server"
 import { connectDb } from "@/lib/db"
 import { supabaseAdmin } from "@/lib/supabase/admin"
 import { Blog } from "@/models/Blogs"
+import { revalidateTag } from "next/cache"
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -70,6 +71,7 @@ export async function PATCH(
       return NextResponse.json({ message: "Blog not found" }, { status: 404 })
     }
 
+    revalidateTag("blogs", { expire: 0 })
     return NextResponse.json(updatedBlog, { status: 200 })
   } catch (error: any) {
     console.error("PATCH ERROR:", error)
@@ -117,6 +119,7 @@ export async function DELETE(
     }
 
     await Blog.findByIdAndDelete(id)
+    revalidateTag("blogs", { expire: 0 })
 
     return NextResponse.json(
       {

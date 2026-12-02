@@ -46,10 +46,8 @@ export default function EditBlogPage() {
       if (response.status === 200) {
         toast.success("Blog updated successfully!", { id: toastId })
 
-        setTimeout(() => {
-          router.push("/blog")
-          router.refresh()
-        }, 1500)
+        router.push("/studio/blogs")
+        router.refresh()
       }
     } catch (error) {
       const err = error as AxiosError<{ message: string }>

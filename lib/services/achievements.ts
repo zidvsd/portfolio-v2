@@ -3,7 +3,7 @@
 import { connectDb } from "@/lib/db"
 import { Achievements } from "@/models/Achievements"
 import { supabaseAdmin } from "@/lib/supabase/admin"
-import { revalidatePath } from "next/cache"
+import { updateTag } from "next/cache"
 
 export async function deleteAchievementAction(id: string) {
   try {
@@ -25,8 +25,7 @@ export async function deleteAchievementAction(id: string) {
 
     await Achievements.findByIdAndDelete(id)
 
-    revalidatePath("/achievements")
-    revalidatePath("/studio/achievements")
+    updateTag("achievements")
 
     return { success: true }
   } catch (error: any) {

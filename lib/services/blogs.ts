@@ -3,7 +3,7 @@
 import { connectDb } from "@/lib/db"
 import { Blog } from "@/models/Blogs"
 import { supabaseAdmin } from "@/lib/supabase/admin"
-import { revalidatePath } from "next/cache"
+import { updateTag } from "next/cache"
 
 export async function deleteBlogAction(id: string) {
   try {
@@ -24,8 +24,9 @@ export async function deleteBlogAction(id: string) {
 
     await Blog.findByIdAndDelete(id)
 
-    revalidatePath("/blog")
-    revalidatePath("/studio/blogs")
+    // updateTag (Server Action only) expires the unstable_cache entries so the
+    // refreshed studio list no longer shows the deleted post.
+    updateTag("blogs")
 
     return { success: true }
   } catch (error: any) {

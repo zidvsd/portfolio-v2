@@ -2,6 +2,7 @@ import { NextResponse, NextRequest } from "next/server"
 import { supabaseAdmin } from "@/lib/supabase/admin"
 import { connectDb } from "@/lib/db"
 import { Blog } from "@/models/Blogs"
+import { revalidateTag } from "next/cache"
 export async function GET(req: NextRequest) {
   try {
     await connectDb()
@@ -113,6 +114,8 @@ export async function POST(req: NextRequest) {
       isPublished: blogData.isPublished,
       coverImageUrl: publicUrl,
     })
+    // Expire immediately so studio + public pages read the new post right away.
+    revalidateTag("blogs", { expire: 0 })
     return NextResponse.json(newBlog, { status: 201 })
   } catch (error: any) {
     console.error("MONGODB ERROR:", error.message)

@@ -16,10 +16,8 @@ export default function page() {
       if (response.status === 201 || response.status === 200) {
         toast.success("Blog published successfully!", { id: toastId })
 
-        setTimeout(() => {
-          router.push("/blog")
-          router.refresh()
-        }, 1500)
+        router.push("/studio/blogs")
+        router.refresh()
       }
     } catch (error) {
       const err = error as AxiosError<{ message: string }>

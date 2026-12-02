@@ -2,6 +2,7 @@ import { NextResponse, NextRequest } from "next/server"
 import { supabaseAdmin } from "@/lib/supabase/admin"
 import { connectDb } from "@/lib/db"
 import { Achievements } from "@/models/Achievements"
+import { revalidateTag } from "next/cache"
 
 export async function GET(req: NextRequest) {
   try {
@@ -71,6 +72,7 @@ export async function POST(req: NextRequest) {
       supabaseUrl: publicUrl,
     })
 
+    revalidateTag("achievements", { expire: 0 })
     return NextResponse.json(newAchievement, { status: 201 })
   } catch (error: any) {
     console.error("POST ACHIEVEMENT ERROR:", error.message)

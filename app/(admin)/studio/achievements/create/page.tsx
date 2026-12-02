@@ -17,10 +17,8 @@ export default function CreateAchievementPage() {
       if (response.status === 201 || response.status === 200) {
         toast.success("Achievement added successfully!", { id: toastId })
 
-        setTimeout(() => {
-          router.push("/studio/achievements")
-          router.refresh()
-        }, 1500)
+        router.push("/studio/achievements")
+        router.refresh()
       }
     } catch (error) {
       const err = error as AxiosError<{ message: string }>
