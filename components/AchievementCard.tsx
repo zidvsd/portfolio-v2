@@ -8,9 +8,7 @@ import {
   MedalIcon,
 } from "@phosphor-icons/react"
 import { buttonVariants } from "./ui/button"
-import { useEffect, useState } from "react"
-import { XIcon } from "@phosphor-icons/react"
-import { AnimatePresence, motion } from "motion/react"
+import ImageLightbox from "./ImageLightbox"
 interface AchievementProps {
   data: {
     name: string
@@ -24,15 +22,6 @@ interface AchievementProps {
 
 export default function AchievementCard({ data }: AchievementProps) {
   const Icon = data.type === "certificate" ? CertificateIcon : MedalIcon
-  const [isFullscreen, setIsFullscreen] = useState(false)
-
-  useEffect(() => {
-    if (!isFullscreen) return
-    const onKey = (e: KeyboardEvent) =>
-      e.key === "Escape" && setIsFullscreen(false)
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [isFullscreen])
 
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-md border bg-card/50 p-5 shadow-md transition-all hover:border-primary/50 hover:shadow-md">
@@ -49,11 +38,10 @@ export default function AchievementCard({ data }: AchievementProps) {
         </span>
       </div>
 
-      <button
-        type="button"
-        onClick={() => setIsFullscreen(true)}
-        aria-label={`Enlarge ${data.name}`}
-        className="relative mx-auto flex aspect-video w-full max-w-125 cursor-zoom-in items-center justify-center overflow-hidden rounded-md border bg-zinc-950"
+      <ImageLightbox
+        src={data.supabaseUrl}
+        alt={data.alt}
+        className="relative mx-auto flex aspect-video w-full max-w-125 items-center justify-center overflow-hidden rounded-md border bg-zinc-950"
       >
         <Image
           src={data.supabaseUrl}
@@ -63,7 +51,7 @@ export default function AchievementCard({ data }: AchievementProps) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="hover-utility pointer-events-none absolute inset-0 bg-linear-to-t from-zinc-500/80 to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100 dark:from-zinc-950/80" />
-      </button>
+      </ImageLightbox>
 
       <div className="mt-4 flex flex-1 flex-col justify-between space-y-4">
         <div className="space-y-2">
@@ -90,42 +78,6 @@ export default function AchievementCard({ data }: AchievementProps) {
           <ArrowSquareOutIcon size={14} />
         </a>
       </div>
-
-      <AnimatePresence>
-        {isFullscreen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-100 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-            onClick={() => setIsFullscreen(false)}
-          >
-            <button
-              aria-label="Close"
-              className="absolute top-6 right-6 text-white transition-colors hover:cursor-pointer hover:text-primary"
-            >
-              <XIcon size={32} />
-            </button>
-
-            <motion.div
-              initial={{ scale: 0.92 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.92 }}
-              transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
-              className="relative aspect-video w-full max-w-5xl overflow-hidden rounded-xl shadow-2xl"
-            >
-              <Image
-                sizes="100vw"
-                src={data.supabaseUrl}
-                alt={data.alt}
-                fill
-                className="object-contain"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   )
 }

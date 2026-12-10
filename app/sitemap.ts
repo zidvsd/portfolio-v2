@@ -9,8 +9,11 @@ export const revalidate = 3600
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Query the DB directly: the old self-fetch hit /api/blogs (wrong path, and
   // /api/blog is auth-protected), so no blog post ever made it into the sitemap.
-  const blogs: { slug: string; datePublished?: string; isPublished?: boolean }[] =
-    await getBlogs()
+  const blogs: {
+    slug: string
+    datePublished?: string
+    isPublished?: boolean
+  }[] = await getBlogs()
 
   const staticPages = [
     "",
@@ -19,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/blog",
     "/achievements",
     "/dashboard",
+    "/uses",
     "/contact",
   ].map((path) => ({ url: `${SITE_URL}${path}` }))
 

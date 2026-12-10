@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { getProfile } from "@/lib/services/queries"
 
 export default async function IntroSection() {
@@ -9,7 +10,7 @@ export default async function IntroSection() {
       <div className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight">About</h1>
         <p className="text-muted-foreground">
-          A brief introduction to who I am.
+          The longer version, minus the résumé formatting.
         </p>
       </div>
       <hr className="border-border" />
@@ -18,6 +19,16 @@ export default async function IntroSection() {
           <p key={index}>{paragraph}</p>
         ))}
         <div className="pt-4">
+          <p className="pb-6 text-base">
+            Curious what all this gets built on?{" "}
+            <Link
+              href="/uses"
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              See my setup
+            </Link>
+            .
+          </p>
           <p className="font-medium text-foreground italic">Best regards,</p>
           <p className="text-2xl font-bold tracking-tighter text-primary">
             RVisda

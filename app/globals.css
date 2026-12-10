@@ -161,11 +161,23 @@
 
   body {
     @apply bg-background text-foreground;
+    caret-color: var(--primary);
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--chart-2) 30%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--chart-2);
+    outline-offset: 2px;
   }
 
   html {
     @apply font-sans;
     scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent)
+      transparent;
     scroll-behavior: smooth;
     overflow-y: scroll;
   }

@@ -11,6 +11,7 @@ import {
   CircleIcon,
   ArrowRightIcon,
   ChatCenteredDotsIcon,
+  DesktopTowerIcon,
 } from "@phosphor-icons/react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -20,6 +21,7 @@ import ThemeToggle from "../themes/theme-toggle"
 import { cn } from "@/lib/utils"
 import { LogoutButton } from "../LogotButton"
 import { authClient } from "@/lib/auth/auth-client"
+import LocalClock from "../LocalClock"
 const IconMap: Record<string, any> = {
   HouseIcon,
   UserIcon,
@@ -31,6 +33,7 @@ const IconMap: Record<string, any> = {
   CircleIcon,
   ArrowRightIcon,
   ChatCenteredDotsIcon,
+  DesktopTowerIcon,
 }
 
 export default function Sidebar() {
@@ -94,6 +97,7 @@ export default function Sidebar() {
       </div>
       <hr className="border-border" />
       <div className="mt-4 mb-2 px-3 text-center text-[10px] leading-relaxed text-muted-foreground/60">
+        <LocalClock className="mb-2 text-[11px] text-muted-foreground" />
         <p>Copyright © 2026</p>
         <p>Rashid Visda. All rights reserved.</p>
       </div>

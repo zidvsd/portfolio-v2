@@ -17,7 +17,8 @@ export default function AchievementsPage() {
       <div className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight">Achievements</h1>
         <p className="text-muted-foreground">
-          A showcase of certificates and badges I've earned so far.
+          Certificates and badges I&apos;ve picked up along the way. Tap one to
+          see the full credential.
         </p>
       </div>
       <hr className="border-border" />

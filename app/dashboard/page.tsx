@@ -41,8 +41,8 @@ export default async function page() {
       <div className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">
-          A personal dashboard that tracks my development activity, hobbies, and
-          recreation in real time
+          My week as live data: commits, coding hours, katas, and
+          whatever&apos;s on Spotify right now.
         </p>
       </div>
       <hr className="border-border" />

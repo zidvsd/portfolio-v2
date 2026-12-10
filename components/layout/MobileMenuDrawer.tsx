@@ -26,6 +26,7 @@ import {
   XIcon,
   ChatCenteredDotsIcon,
   SignOutIcon,
+  DesktopTowerIcon,
 } from "@phosphor-icons/react"
 
 const IconMap: Record<string, any> = {
@@ -39,6 +40,7 @@ const IconMap: Record<string, any> = {
   CircleIcon,
   ArrowRightIcon,
   ChatCenteredDotsIcon,
+  DesktopTowerIcon,
 }
 
 export default function MobileMenuDrawer({ user }: { user: any }) {

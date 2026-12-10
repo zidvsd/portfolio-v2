@@ -1,6 +1,7 @@
 "use client"
 
 import ContactForm from "@/components/forms/ContactForm"
+import LocalClock from "@/components/LocalClock"
 import dynamic from "next/dynamic"
 import axios from "axios"
 import { toast } from "sonner"
@@ -69,6 +70,7 @@ export default function ContactSection() {
           Have a project in mind or just want to say hi? Feel free to reach out
           through the form below or connect via my digital channels.
         </p>
+        <LocalClock className="text-sm text-muted-foreground" />
       </div>
 
       <hr className="border-border" />
