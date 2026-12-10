@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { checkRateLimit } from "@/lib/rate-limit"
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+const MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash"]
 
 export async function POST(req: NextRequest) {
   const { rateLimited } = await checkRateLimit(req, {
@@ -17,14 +18,12 @@ export async function POST(req: NextRequest) {
   try {
     const { message } = await req.json()
 
-    const res = await ai.models.generateContent({
-      model: "gemini-3.1-flash-lite-preview",
-      contents: [
-        {
-          role: "user",
-          parts: [
-            {
-              text: `## WHO I AM
+    const contents = [
+      {
+        role: "user",
+        parts: [
+          {
+            text: `## WHO I AM
                 I'm Rashid Visda — a Full-Stack Developer and 1st year irregular CS student at City College of Calamba. 
                 I spent my first year at Holy Angel University in Pampanga before transferring. 
                 I build things, I break things, and then I build better things.
@@ -65,13 +64,23 @@ export async function POST(req: NextRequest) {
                 I do NOT give generic AI advice. I give MY perspective, MY experience, MY opinions.
 
               User Message: ${message}`,
-            },
-          ],
-        },
-      ],
-    })
+          },
+        ],
+      },
+    ]
 
-    return NextResponse.json({ text: res.text })
+    // Fallback chain: Gemini returns 503 when a model is overloaded.
+    let lastError: unknown
+    for (const model of MODELS) {
+      try {
+        const res = await ai.models.generateContent({ model, contents })
+        return NextResponse.json({ text: res.text })
+      } catch (error) {
+        lastError = error
+        console.error(`[chat] ${model} failed`, error)
+      }
+    }
+    throw lastError
   } catch (error) {
     console.error(error)
     return NextResponse.json({ error: "API Error" }, { status: 500 })
