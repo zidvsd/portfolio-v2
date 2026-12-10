@@ -1,4 +1,6 @@
 import Image from "next/image"
+import { Suspense } from "react"
+import NowStrip from "./NowStrip"
 import Link from "next/link"
 
 import {
@@ -80,6 +82,9 @@ export default async function ProfileSection() {
         <p className="max-w-[70ch] text-base leading-relaxed text-muted-foreground md:text-lg md:leading-8">
           {profile.bio}
         </p>
+        <Suspense fallback={null}>
+          <NowStrip />
+        </Suspense>
       </section>
 
       <hr className="border-border" />

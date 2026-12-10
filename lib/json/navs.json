@@ -5,5 +5,6 @@
   { "title": "Projects", "href": "/projects", "icon": "CodeIcon" },
   { "title": "Blog", "href": "/blog", "icon": "ArticleIcon" },
   { "title": "Dashboard", "href": "/dashboard", "icon": "LayoutIcon" },
+  { "title": "Uses", "href": "/uses", "icon": "DesktopTowerIcon" },
   { "title": "Contact", "href": "/contact", "icon": "EnvelopeIcon" }
 ]

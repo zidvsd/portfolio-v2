@@ -17,8 +17,8 @@ export default function ProjectsPage() {
       <div className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight">Projects</h1>
         <p className="text-muted-foreground">
-          A showcase of both private and open-source projects I've built or
-          contributed to.
+          Things I&apos;ve built, shipped, and occasionally rewritten from
+          scratch. Client work and open source, side by side.
         </p>
       </div>
       <hr className="mt-6 border-border" />
