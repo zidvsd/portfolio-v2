@@ -1,4 +1,5 @@
 import { getBlogs, getProfile } from "@/lib/services/queries"
+import { getProjects } from "@/lib/services/github"
 import { MY_PROJECTS } from "@/lib/constants/projects-config"
 import { SITE_URL } from "@/lib/seo"
 
@@ -13,9 +14,10 @@ type BlogLite = {
 }
 
 export async function GET() {
-  const [profile, blogs] = await Promise.all([
+  const [profile, blogs, repos] = await Promise.all([
     getProfile().catch(() => null),
     getBlogs() as Promise<BlogLite[]>,
+    getProjects() as Promise<{ slug: string; description: string }[]>,
   ])
 
   const about =
@@ -29,10 +31,10 @@ export async function GET() {
         `- [${b.title}](${SITE_URL}/blog/${b.slug})${b.description ? `: ${b.description}` : ""}`
     )
 
-  const projects = MY_PROJECTS.map(
-    (p) =>
-      `- [${p.name}](${SITE_URL}/projects/${p.slug})${p.deployUrl ? ` (live: ${p.deployUrl})` : ""}`
-  )
+  const projects = MY_PROJECTS.map((p) => {
+    const description = repos.find((r) => r.slug === p.slug)?.description
+    return `- [${p.name}](${SITE_URL}/projects/${p.slug})${description ? `: ${description}` : ""}${p.deployUrl ? ` (live: ${p.deployUrl})` : ""}`
+  })
 
   const body = `# Rashid Visda
 
@@ -48,6 +50,7 @@ ${about}
 - [Blog](${SITE_URL}/blog): Articles on web development, gaming, and music
 - [Achievements](${SITE_URL}/achievements): Certifications and badges
 - [Dashboard](${SITE_URL}/dashboard): Live GitHub, WakaTime, Spotify, and Codewars stats
+- [Uses](${SITE_URL}/uses): PC build, desk setup, and developer tools
 - [Contact](${SITE_URL}/contact): Freelance work, collaborations, and job opportunities
 
 ## Projects

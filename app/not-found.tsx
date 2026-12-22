@@ -1,5 +1,12 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeftIcon, GhostIcon } from "@phosphor-icons/react/dist/ssr"
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "This page doesn't exist or has moved.",
+  robots: { index: false, follow: true },
+}
 
 export default function NotFound() {
   return (

@@ -175,7 +175,7 @@ export function GithubContributionsCard({
 
   if (!weeks || weeks.length === 0) {
     return (
-      <div className="flex h-32 w-full items-center justify-center rounded-xl border border-dashed border-white/10 text-xs text-zinc-500">
+      <div className="flex h-32 w-full items-center justify-center rounded-xl border border-dashed border-white/10 text-xs text-muted-foreground">
         {isPending
           ? "Loading contributions..."
           : "Waiting for contribution data..."}
@@ -187,7 +187,7 @@ export function GithubContributionsCard({
     <div>
       <div
         ref={scrollRef}
-        className="scrollbar-none flex gap-1 overflow-scroll overflow-y-hidden pb-2"
+        className="flex scrollbar-none gap-1 overflow-scroll overflow-y-hidden pb-2"
       >
         {weeks.map((week, weekIndex) => {
           const firstDayOfMonth = week[0].date
@@ -204,7 +204,7 @@ export function GithubContributionsCard({
               transition={{ delay: weekIndex * 0.03 }}
               className="flex flex-col gap-0.75"
             >
-              <span className="h-4 text-[10px] text-zinc-500">
+              <span className="h-4 text-[10px] text-muted-foreground">
                 {showMonth ? currentMonth : ""}
               </span>
 
@@ -249,7 +249,7 @@ export function GithubContributionsCard({
       )}
 
       <div className="mt-4 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-[10px] text-zinc-500 uppercase">
+        <div className="flex items-center gap-2 text-[10px] text-muted-foreground uppercase">
           <span>Less</span>
           <div className="flex items-center gap-0.75">
             <div className="size-3.5 rounded-sm bg-[#ebedf0] dark:bg-[#161b22]" />
@@ -272,7 +272,7 @@ export function GithubContributionsCard({
                 className={`rounded-md px-2.5 py-1 text-xs font-medium tabular-nums transition-colors ${
                   isActive
                     ? "bg-blue-600 text-white dark:bg-blue-500"
-                    : "text-zinc-500 hover:bg-white/5 hover:text-accent-foreground"
+                    : "text-muted-foreground hover:bg-white/5 hover:text-accent-foreground"
                 } ${isPending ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
                 {year}
@@ -286,7 +286,7 @@ export function GithubContributionsCard({
           className={`${
             hoverData && !hoverData.startsWith("0")
               ? "text-accent-foreground"
-              : "text-zinc-500"
+              : "text-muted-foreground"
           } text-xs font-medium tabular-nums transition-colors duration-200`}
         >
           {hoverData || "Hover squares for details"}

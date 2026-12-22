@@ -1,32 +1,58 @@
 import { ReactNode } from "react"
-import { Card, CardHeader, CardContent } from "./card"
+import { cn } from "@/lib/utils"
+
+/** Ruled grid for a set of StatTiles. Set the column count with `className`. */
+export function StatGrid({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <dl
+      className={cn(
+        "grid grid-cols-2 gap-px overflow-hidden rounded-md border bg-border",
+        className
+      )}
+    >
+      {children}
+    </dl>
+  )
+}
 
 export default function StatTile({
   label,
   value,
   icon,
   highlight = false,
+  className,
 }: {
   label: string
   value: string
   icon?: ReactNode
   highlight?: boolean
+  className?: string
 }) {
   return (
-    <Card className="shadow-md">
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <p className="text-xs font-medium text-muted-foreground">{label}</p>
-        {icon && <div className="text-muted-foreground">{icon}</div>}
-      </CardHeader>
-      <CardContent className="pt-0">
-        <p
-          className={`text-lg font-semibold ${
-            highlight ? "text-chart-3" : "text-foreground"
-          }`}
-        >
-          {value}
-        </p>
-      </CardContent>
-    </Card>
+    <div
+      className={cn(
+        "flex flex-col justify-between gap-2 bg-background p-4",
+        className
+      )}
+    >
+      <dt className="flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
+        {label}
+        {icon}
+      </dt>
+      <dd
+        className={cn(
+          "text-lg leading-snug font-semibold tabular-nums",
+          highlight && "text-primary"
+        )}
+      >
+        {value}
+      </dd>
+    </div>
   )
 }

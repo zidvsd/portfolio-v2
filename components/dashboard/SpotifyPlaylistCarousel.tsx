@@ -69,10 +69,10 @@ export function SpotifyPlaylistCarousel({
                       {playlist.name}
                     </p>
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-medium text-zinc-500">
+                      <p className="text-xs font-medium text-muted-foreground">
                         {playlist.items?.total || 0} tracks
                       </p>
-                      <span className="text-[10px] font-bold tracking-wider text-zinc-600 uppercase opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase opacity-0 transition-opacity group-hover:opacity-100">
                         Play
                       </span>
                     </div>

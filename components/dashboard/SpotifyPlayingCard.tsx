@@ -1,93 +1,65 @@
 import Image from "next/image"
-import { Card, CardContent } from "@/components/ui/card"
-import { getNowPlaying, getSpotifyProfile } from "@/lib/services/spotify"
-import SpotifyIcon from "@/components/icons/SpotifyIcon"
-import Link from "next/link"
+import { getSpotify } from "@/components/sections/home/NowStrip"
+import { cn } from "@/lib/utils"
 
+/** The current track as a record: it slides out of its sleeve and spins while playing. */
 export default async function SpotifyPlayingCard() {
-  const [nowPlayingData, profileData] = await Promise.all([
-    getNowPlaying(),
-    getSpotifyProfile(),
-  ])
-
-  const isPlaying = nowPlayingData?.is_playing ?? false
-  const title = isPlaying ? nowPlayingData.item.name : "Not Playing"
-  const artist = isPlaying
-    ? nowPlayingData.item.artists.map((a: any) => a.name).join(", ")
-    : "Idle"
-  const albumImageUrl = isPlaying
-    ? nowPlayingData.item.album.images[0]?.url
-    : null
-
-  const profileUrl = profileData?.external_urls.spotify || "#"
-  const profileImage = profileData?.images[0]?.url
-  const profileName = profileData?.display_name || "User"
-  const followersCount = profileData?.followers.total.toLocaleString() || "0"
+  const { playing, track } = await getSpotify()
+  const cover = track?.album?.images?.[1]?.url ?? track?.album?.images?.[0]?.url
+  if (!cover) return null
 
   return (
-    <Link href={profileUrl} target="_blank" className="block w-full">
-      <Card className="group transition- relative overflow-hidden border py-0 shadow-md backdrop-blur-md">
-        <CardContent className="p-0">
-          <div className="flex items-stretch">
-            <div className="relative flex w-24 shrink-0 overflow-hidden border-r border-white/5 sm:w-30 md:w-32 lg:w-34">
-              {profileImage && (
-                <Image
-                  src={profileImage}
-                  alt={profileName}
-                  fill
-                  sizes="128px"
-                  className="object-cover"
-                />
-              )}
-            </div>
+    <a
+      href={track.external_urls?.spotify}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-center gap-4 rounded-md border bg-card/30 p-4 transition-colors hover:bg-muted/50 sm:p-6"
+    >
+      <span className="relative mr-10 size-24 shrink-0 sm:mr-14 sm:size-32">
+        <span
+          className={cn(
+            "absolute inset-1 transition-transform duration-300 ease-out",
+            playing
+              ? "translate-x-9 sm:translate-x-12"
+              : "translate-x-4 group-hover:translate-x-9 sm:group-hover:translate-x-12"
+          )}
+        >
+          <span
+            className={cn(
+              "flex size-full items-center justify-center rounded-full bg-[repeating-radial-gradient(circle,#18181b_0_2px,#2a2a2e_2px_3px)] ring-1 ring-black/40",
+              playing &&
+                "animate-[spin_4s_linear_infinite] motion-reduce:animate-none"
+            )}
+          >
+            <Image
+              src={cover}
+              alt=""
+              width={48}
+              height={48}
+              className="size-1/3 rounded-full"
+            />
+          </span>
+        </span>
+        <Image
+          src={cover}
+          alt=""
+          fill
+          sizes="128px"
+          className="rounded-md object-cover shadow-md"
+        />
+      </span>
 
-            <div className="flex min-w-0 flex-1 flex-col justify-center px-4 py-4 sm:py-6 lg:py-4">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="truncate text-lg font-bold transition-colors group-hover:text-green-500">
-                  {profileName}
-                </h2>
-                <div className="flex items-center gap-1 text-sm font-semibold tracking-tighter text-green-500">
-                  <span>{followersCount}</span>
-                  <span>Followers</span>
-                </div>
-              </div>
-
-              <div className="mt-2 border-t pt-2">
-                {isPlaying ? (
-                  <div className="flex items-center gap-2">
-                    <div className="relative size-20 shrink-0 overflow-hidden rounded-md border border-white/10">
-                      {albumImageUrl && (
-                        <Image
-                          src={albumImageUrl}
-                          alt={title}
-                          fill
-                          sizes="80px"
-                          className="object-cover"
-                        />
-                      )}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-bold">{title}</p>
-                      <p className="truncate text-[10px]">{artist}</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2 text-zinc-500">
-                    <SpotifyIcon className="size-8" />
-                    <span className="text-md font-medium italic">
-                      Take a break...
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={`h-px w-full transition-colors ${isPlaying ? "animate-pulse bg-green-500" : "bg-white/5"}`}
-          />
-        </CardContent>
-      </Card>
-    </Link>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm text-muted-foreground">
+          {playing ? "Listening to" : "Last played"}
+        </span>
+        <span className="line-clamp-2 text-lg leading-snug font-semibold tracking-tight group-hover:underline group-hover:underline-offset-4 sm:text-xl">
+          {track.name}
+        </span>
+        <span className="block truncate text-sm text-muted-foreground">
+          {track.artists?.map((a: { name: string }) => a.name).join(", ")}
+        </span>
+      </span>
+    </a>
   )
 }

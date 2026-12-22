@@ -22,7 +22,7 @@ The site works like Zid's own workstation: real live data, his real rig and tool
 - Admin studio and auth routes are out of scope for public-facing flavor work.
 
 ## Evidence on Hand
-- Real PC rig and peripherals, confirmed 2026-12-10: Ryzen 5 5600, Sapphire RX 580 8GB, 16GB TeamGroup Vulcan 3200MHz, Gigabyte A520M K V2, Thermalright Assassin 120, Fanxiang 512GB NVMe, WD 1TB HDD, Darkflash case (white build), Skyworth F24G30F GT 240Hz, Inplay monitor mount, monitor lamp, Rapoo webcam, Attack Shark X3 mouse, ND63 Pro Hall Effect keyboard (white), Alpha UNTLD XXL mousepad.
+- Real PC rig and peripherals, confirmed 2026-12-10, peripherals updated 2026-12-22: Ryzen 5 5600, Sapphire RX 580 8GB, 16GB TeamGroup Vulcan 3200MHz, Gigabyte A520M K V2, Thermalright Assassin 120, Fanxiang 512GB NVMe, WD 1TB HDD, Darkflash case (white build), Skyworth F24G30F GT 240Hz, Inplay monitor mount, monitor lamp, Rapoo webcam, MCHOSE L7 Pro mouse, ND63 Pro Hall Effect keyboard (white), ATK Dream anime mousepad (490 x 420 x 4 mm), Moondrop Chu 2 IEMs.
 - Not provided yet: PSU, OS, editor theme, font, terminal. Mark these TODO and never invent them.
 - No desk photo. Desk is deliberately out of scope.
 

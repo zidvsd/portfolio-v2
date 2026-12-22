@@ -1,947 +1,272 @@
 # Portfolio v2
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org) [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev) [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript)](https://www.typescriptlang.org) [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org) [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev) [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript)](https://www.typescriptlang.org) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss)](https://tailwindcss.com)
 
-A modern, feature-rich developer portfolio built with **Next.js 16**, **React 19**, and **TypeScript**. Showcase your projects, write about your journey, and connect real-time integrations with GitHub, Spotify, Codewars, WakaTime, and more—all powered by AI chat and a beautiful, responsive design.
+The personal site of Rashid "Zid" Visda, a full-stack developer from Laguna, Philippines. It has projects, a blog, achievements, a list of the gear I use, and a dashboard fed by live GitHub, WakaTime, Spotify, and Codewars data.
 
-**Live demo:** https://zidvsd.site/
+**Live site:** https://zidvsd.site/
 
-## Table of Contents
+## Contents
 
-- [What You Get](#what-you-get)
-- [Quick Start](#quick-start)
-- [Configuration](#configuration)
-- [Project Structure](#project-structure)
-- [Core Features & Integrations](#core-features--integrations)
-  - [Authentication](#authentication)
-  - [GitHub Integration](#github-integration)
-  - [Spotify Integration](#spotify-integration)
-  - [AI Chat Assistant](#ai-chat-assistant)
-  - [WakaTime & Codewars Integration](#wakatime--codewars-integration)
-  - [Contact Form with Email](#contact-form-with-email)
-- [Admin Dashboard](#admin-dashboard)
-- [Customization](#customization)
-- [API Routes](#api-routes)
-- [Database](#database)
+- [What's inside](#whats-inside)
+- [Tech stack](#tech-stack)
+- [Quick start](#quick-start)
+- [Environment variables](#environment-variables)
+- [Project structure](#project-structure)
+- [Design system](#design-system)
+- [Editing content](#editing-content)
+- [API routes](#api-routes)
 - [Development](#development)
+- [Making it your own](#making-it-your-own)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License](#license)
 
-## What You Get
+## What's inside
 
-### Feature Highlights
+| Page | What it shows |
+| --- | --- |
+| `/` | Intro, live local time, current or last Spotify track, tech stack, featured projects |
+| `/about` | Background and work experience |
+| `/projects` | Projects with descriptions, languages, and stars pulled from GitHub |
+| `/blog` | Markdown posts with filtering, related posts, and comments |
+| `/achievements` | Certificates and badges |
+| `/dashboard` | GitHub, WakaTime, Spotify, and Codewars activity |
+| `/uses` | PC build, peripherals, and editor setup |
+| `/contact` | Contact form, links, and a map |
+| `/studio/blogs`, `/studio/achievements` | Content management, after signing in |
 
-**Real-time Integrations** — GitHub, Spotify, Codewars, WakaTime  
-**AI Chat Assistant** — Google Gemini-powered visitor interactions  
-**Blog System** — Markdown support with admin dashboard  
-**Comments** — Global and blog-specific comment threads  
-**Authentication** — Better Auth with session management  
-**Dark/Light Theme** — Seamless theme switching  
-**Mobile-First Design** — Fully responsive and accessible  
-**Email Integration** — Contact form with Resend  
-**Deployment Ready** — Optimized for Vercel or any Node.js host
+There is also a Gemini-powered chat assistant on every page, light and dark themes, generated social images at `/og`, and a plain-text site map for AI assistants at `/llms.txt`.
 
-### Modern Tech Stack
+## Tech stack
 
-- **Next.js 16** App Router with streaming and optimized performance
-- **React 19** Server & Client Components
-- **TypeScript** for type safety across the codebase
-- **Tailwind CSS** + **shadcn/ui** for beautiful, accessible components
-- **Mongoose + MongoDB** for reliable data persistence
-- **ESLint + Prettier** for consistent code quality
+- **Framework:** Next.js 16 (App Router, Turbopack in development), React 19, TypeScript
+- **UI:** Tailwind CSS 4, shadcn/ui on Base UI, Phosphor icons, Motion, Embla Carousel
+- **Data:** MongoDB with Mongoose, Supabase Storage for uploaded images
+- **Auth:** Better Auth with email and password, GitHub, and Google
+- **Services:** Google Gemini, Resend, and the GitHub, Spotify, WakaTime, and Codewars APIs
 
-### Real-time Data Integrations
+## Quick start
 
-- **GitHub** — Fetch repositories, contribution stats, and profile activity
-- **Spotify** — Display currently playing tracks and personalized playlists
-- **Codewars** — Showcase coding challenge progress and rankings
-- **WakaTime** — Visualize coding activity breakdown by language
-- **Google Gemini** — AI-powered chat assistant for visitor interactions
-- **Resend** — Reliable email delivery for contact form submissions
+You need Node.js 20.9 or later, a MongoDB database, and a Supabase project.
 
-### Pre-built Portfolio Sections
+```bash
+git clone https://github.com/zidvsd/portfolio-v2.git
+cd portfolio-v2
+npm install
+```
 
-- **Projects** — GitHub-synced projects with featured showcase and detail pages
-- **Blog** — Markdown-powered blog with filtering, search, and admin dashboard
-- **Dashboard** — Real-time stats and integrations widget gallery
-- **Achievements** — Track milestones, certifications, and accomplishments
-- **Contact** — Form with email validation and AI-assisted responses
-- **About** — Personalized profile with skills, experience, and status
+Create `.env.local` in the project root using the [template below](#environment-variables), then start the app:
 
-### Polished User Experience
+```bash
+npm run dev
+```
 
-- Dark/Light theme support with persistent preference
-- Mobile-first responsive design
-- Smooth page transitions and animations with Framer Motion
-- Skeleton loaders for perceived performance
-- Toast notifications (Sonner)
-- Image carousels with keyboard navigation (Embla)
+Open http://localhost:3000.
 
-## Quick Start
+A new database is empty, so add a `profile` document to see the home page intro. Its fields are defined in [models/Profile.ts](models/Profile.ts).
 
-### Prerequisites
-
-Before you begin, ensure you have:
-
-- **Node.js 18+** and npm/yarn/pnpm
-- **MongoDB Atlas account** (free tier available) OR local MongoDB instance via Docker
-- API keys for the integrations you want to use (optional for local development)
-
-### Installation
-
-1. **Clone and install**
-
-   ```bash
-   git clone https://github.com/yourusername/portfolio-v2.git
-   cd portfolio-v2
-   npm install
-   ```
-
-2. **Set up environment variables**
-
-   ```bash
-   # Copy the template
-   cp .env.example .env.local
-   # Edit with your API keys
-   ```
-
-3. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-   Open [http://localhost:3000](http://localhost:3000) in your browser. The app auto-reloads on file changes thanks to Turbopack.
-
-## Configuration
-
-### Environment Variables
-
-Create a `.env.local` file in the project root. Here's a complete template:
+## Environment variables
 
 ```env
 # Database
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/portfolio
+MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net/portfolio_v2
 
-# GitHub (optional - for project fetching)
-NEXT_PUBLIC_GITHUB_USERNAME=your-username
-GITHUB_API_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
+# Auth
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
 
-# Spotify (optional - for music integration)
-NEXT_PUBLIC_SPOTIFY_CLIENT_ID=your_client_id
-SPOTIFY_CLIENT_SECRET=your_client_secret
-SPOTIFY_REFRESH_TOKEN=your_refresh_token
+# Image uploads
+NEXT_PUBLIC_SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
 
-# Google Gemini (optional - for AI chat)
-GEMINI_API_KEY=your_gemini_api_key
+# Social sign-in
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 
-# WakaTime (optional - for activity stats)
-WAKATIME_API_KEY=your_wakatime_api_key
-
-# Codewars (optional - for coding challenges)
-CODEWARS_USERNAME=your_codewars_username
-
-# Email (Resend - for contact form)
-RESEND_API_KEY=your_resend_api_key
-
-# App Configuration
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+# Integrations
+GITHUB_TOKEN=
+WAKATIME_ACCESS_TOKEN=
+SPOTIFY_CLIENT_ID=
+SPOTIFY_CLIENT_SECRET=
+SPOTIFY_REFRESH_TOKEN=
+GEMINI_API_KEY=
+RESEND_API_KEY=
 ```
 
-### Getting API Keys
+| Variables | Needed for | Where to get them |
+| --- | --- | --- |
+| `MONGODB_URI` | Everything. The app throws without it. | [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) or a local instance |
+| `BETTER_AUTH_*` | Sign-in and sessions | Any long random string for the secret; your site's URL for the rest |
+| `*_SUPABASE_*` | Creating, editing, and deleting posts and achievements | [Supabase](https://supabase.com/dashboard) project settings |
+| `GITHUB_CLIENT_*`, `GOOGLE_CLIENT_*` | Social sign-in | [GitHub](https://github.com/settings/developers) and [Google Cloud](https://console.cloud.google.com/apis/credentials) |
+| `GITHUB_TOKEN` | Projects and contribution data | [GitHub tokens](https://github.com/settings/tokens) |
+| `WAKATIME_ACCESS_TOKEN` | Coding stats | [WakaTime](https://wakatime.com/developers) (OAuth access token) |
+| `SPOTIFY_*` | Now playing and playlists | [Spotify dashboard](https://developer.spotify.com/dashboard) |
+| `GEMINI_API_KEY` | Chat assistant | [Google AI](https://ai.google.dev/) |
+| `RESEND_API_KEY` | Contact form email | [Resend](https://resend.com/keys) |
 
-| Service       | Link                                                                         | Required?             |
-| ------------- | ---------------------------------------------------------------------------- | --------------------- |
-| GitHub        | [Create Personal Access Token](https://github.com/settings/tokens?type=beta) | No                    |
-| Spotify       | [Developer Dashboard](https://developer.spotify.com/dashboard)               | No                    |
-| Google Gemini | [Create API Key](https://ai.google.dev/)                                     | No                    |
-| WakaTime      | [Settings → API Key](https://wakatime.com/settings/account)                  | No                    |
-| Codewars      | [Public API](https://docs.codewars.com/api)                                  | No                    |
-| Resend        | [Get API Key](https://resend.com/keys)                                       | Only for contact form |
-| MongoDB       | [Create Atlas Cluster](https://www.mongodb.com/cloud/atlas)                  | Yes                   |
+Codewars uses a public API and needs no key.
 
-**Note:** All integrations except MongoDB are optional. The portfolio works great with just MongoDB for local development.
+- Use `portfolio_v2` as the database name. Better Auth always connects to that name, while the other models use the database named in `MONGODB_URI`.
+- In Supabase Storage, create two public buckets named `blog` and `achievements`.
+- `SUPABASE_SERVICE_ROLE_KEY` has full access to your Supabase project. Keep it on the server, and never commit it.
 
-### Development & Build Commands
-
-```bash
-npm run dev          # Start dev server with Turbopack (instant HMR)
-npm run build        # Build for production
-npm start            # Run production server locally
-npm run typecheck    # Full TypeScript type checking
-npm run lint         # ESLint + Next.js lint check
-npm run format       # Prettier code formatting
-```
-
-## Project Structure
+## Project structure
 
 ```
-portfolio-v2/
-├── app/                              # Next.js App Router (server-rendered)
-│   ├── page.tsx                      # Home page with hero & projects
-│   ├── layout.tsx                    # Root layout & providers
-│   ├── globals.css                   # Global styles & CSS variables
-│   ├── (auth)/                       # Auth group
-│   │   ├── login/page.tsx
-│   │   └── signup/page.tsx
-│   ├── (admin)/                      # Protected admin routes
-│   │   └── studio/
-│   ├── about/page.tsx                # About section
-│   ├── achievements/page.tsx         # Achievements showcase
-│   ├── projects/                     # Projects section
-│   │   ├── page.tsx
-│   │   └── [projectId]/page.tsx
-│   ├── blog/                         # Blog section
-│   │   ├── page.tsx
-│   │   └── [slug]/page.tsx
-│   ├── dashboard/page.tsx            # Integrations dashboard
-│   ├── contact/page.tsx              # Contact form
-│   └── api/                          # API routes
-│       ├── auth/route.ts
-│       ├── chat/route.ts             # AI chat endpoint (Gemini)
-│       ├── contact/route.ts          # Email submission (Resend)
-│       └── blog/route.ts
-│
-├── components/                       # React components (UI & features)
-│   ├── layout/
-│   │   ├── MainLayout.tsx
-│   │   ├── Sidebar.tsx
-│   │   └── MobileMenuDrawer.tsx
-│   ├── dashboard/                    # Integration cards
-│   │   ├── GitHubCard.tsx
-│   │   ├── SpotifyCard.tsx
-│   │   ├── CodewarsCard.tsx
-│   │   ├── WakaTimeCard.tsx
-│   │   └── ...
-│   ├── blog/
-│   │   ├── BlogCard.tsx
-│   │   ├── BlogList.tsx
-│   │   ├── BlogSinglePage.tsx
-│   │   └── BlogFilterBar.tsx
-│   ├── forms/
-│   │   ├── LoginForm.tsx
-│   │   ├── SignUpForm.tsx
-│   │   ├── ContactForm.tsx
-│   │   └── BlogForm.tsx
-│   ├── ui/                           # shadcn/ui & custom components
-│   ├── themes/                       # Theme provider
-│   ├── motion/                       # Animation wrappers
-│   │   ├── MotionWrapper.tsx
-│   │   ├── StaggerWrapper.tsx
-│   │   └── InView.tsx
-│   ├── skeleton/                     # Loading skeletons
-│   └── sections/
-│       ├── home/
-│       ├── blog/
-│       ├── projects/
-│       └── achievements/
-│
-├── lib/                              # Utilities & configuration
-│   ├── services/                     # External API integrations
-│   │   ├── github.ts                 # GitHub API
-│   │   ├── spotify.ts                # Spotify API
-│   │   ├── codewars.ts               # Codewars API
-│   │   ├── wakatime.ts               # WakaTime API
-│   │   ├── resend.ts                 # Email service
-│   │   ├── queries.ts                # Database queries
-│   │   └── gemini.ts                 # Google Gemini AI
-│   ├── constants/
-│   │   ├── projects-config.ts        # Featured projects
-│   │   └── tech-data.ts              # Technology metadata
-│   ├── types/                        # TypeScript definitions
-│   │   └── index.ts
-│   ├── schemas/                      # Zod validation schemas
-│   ├── db.ts                         # MongoDB connection
-│   ├── auth.ts                       # Authentication setup (Better Auth)
-│   ├── utils.ts                      # Utility functions
-│   └── markdown-parser.ts            # Markdown → HTML conversion
-│
-├── models/                           # Mongoose schemas
-│   ├── Profile.ts                    # User profile
-│   ├── Blogs.ts                      # Blog posts
-│   ├── Achievements.ts               # Achievements
-│   └── Experiences.ts                # Work experience
-│
-├── hooks/                            # Custom React hooks
-│   └── useBlogFilters.ts
-│
-├── public/                           # Static assets
-│   ├── images/
-│   ├── icons/
-│   └── ...
-│
-├── package.json
-├── tsconfig.json
-├── next.config.mjs
-├── tailwind.config.ts
-└── postcss.config.mjs
+app/
+  (admin)/studio/     Blog and achievement management
+  (auth)/             Login and signup
+  api/                Route handlers
+  <page>/page.tsx     Public pages
+  globals.css         Design tokens, base styles, Markdown styles
+components/
+  ui/                 Shared primitives
+  layout/             Page shell, sidebar, top bar, dock, mobile menu
+  sections/           Page sections, grouped by page
+  dashboard/ blog/ forms/ motion/ skeleton/ themes/
+lib/
+  services/           Database queries and external APIs
+  constants/          Projects, technologies, and gear
+  auth/               Better Auth setup and session helpers
+  schemas/ types/     Zod schemas and TypeScript types
+  seo.ts              Page metadata helper
+models/               Mongoose models
+proxy.ts              Request proxy that sends signed-out visitors to login
 ```
 
-## Core Features & Integrations
+Pages are server components that fetch through `lib/services`. Components with browser interaction are marked `"use client"`.
 
-### Authentication
+## Design system
 
-This portfolio uses **Better Auth** for secure authentication with MongoDB integration:
+[DESIGN.md](DESIGN.md) documents the colors, type, spacing, components, and motion, along with patterns to avoid and known gaps. [PRODUCT.md](PRODUCT.md) covers who the site is for and what it should feel like.
 
-- **Session Management** — Automatic session handling with secure tokens
-- **User Management** — Sign up, login, and profile management
-- **Bearer Token Support** — API authentication for protected routes
-- **Protected Routes** — Admin sections require authentication
+The tokens live in [app/globals.css](app/globals.css). Tailwind 4 is configured there, so there is no `tailwind.config.ts`. To change the accent color, edit `--primary` in both `:root` and `.dark`, and the `--chart-*` and `--sidebar-primary` values that share its hue.
 
-```tsx
-// app/(admin)/studio/page.tsx
-import { auth } from "@/lib/auth/auth"
+[AGENTS.md](AGENTS.md) gives AI coding agents the project conventions. `CLAUDE.md` imports it.
 
-export default async function AdminPage() {
-  const session = await auth.api.getSession()
-  if (!session) {
-    redirect("/login")
-  }
-  return <AdminDashboard />
-}
-```
+## Editing content
 
-### GitHub Integration
+| Content | Where to change it |
+| --- | --- |
+| Blog posts | `/studio/blogs`, written in Markdown |
+| Achievements | `/studio/achievements` |
+| Profile, bio, skills | `profile` collection in MongoDB |
+| Work experience | `experiences` collection in MongoDB |
+| Projects and featured flags | [lib/constants/projects-config.ts](lib/constants/projects-config.ts) |
+| Skill tag colors and icons | [lib/constants/tech-data.ts](lib/constants/tech-data.ts) |
+| Gear on `/uses` | [lib/constants/uses.ts](lib/constants/uses.ts), with photos in `public/uses/`. The 3D models are in [components/uses/](components/uses/), and `public/uses/mousepad-art.png` (490:420) is printed on the 3D mousepad if it exists |
+| Navigation | [lib/json/navs.json](lib/json/navs.json) |
+| Chat assistant persona | [app/api/chat/route.ts](app/api/chat/route.ts) |
 
-Automatically fetch and display your repositories with real-time data:
+A project's `slug` must match its GitHub repository name, because the description, languages, and stars come from there.
 
-```tsx
-// app/projects/page.tsx
-import { getProjects } from "@/lib/services/github"
+Blog categories are `Development`, `Gaming`, `Music`, and `General`.
 
-export default async function ProjectsPage() {
-  const projects = await getProjects()
-  return <ProjectList projects={projects} />
-}
-```
+Database content is cached for 60 seconds. Changes made in the studio show up right away; direct database edits can take about a minute.
 
-**Configure featured projects** in [lib/constants/projects-config.ts](lib/constants/projects-config.ts):
+## API routes
 
-```ts
-export const MY_PROJECTS = [
-  {
-    name: "Portfolio v2",
-    slug: "portfolio-v2",
-    deployUrl: "https://portfolio.dev",
-    image: "/images/projects/portfolio-v2.png",
-    isFeatured: true,
-  },
-]
-```
+| Route | Methods | Notes |
+| --- | --- | --- |
+| `/api/auth/*` | GET, POST | Handled by Better Auth |
+| `/api/blog` | GET, POST | Requires sign-in. GET accepts `page`, `limit`, `category`, `tag`, and `featured=true` |
+| `/api/blog/[id]` | PATCH, DELETE | Requires sign-in |
+| `/api/achievement` | GET, POST | GET accepts `type=certificate` or `type=badge` |
+| `/api/achievement/[id]` | PATCH, DELETE | |
+| `/api/comments` | GET, POST | GET accepts `type=global` or `blogId`. POST requires sign-in. |
+| `/api/comments/[id]` | DELETE | |
+| `/api/chat` | POST | 5 requests per 30 seconds |
+| `/api/contact` | POST | 3 requests per minute |
 
-**Features:**
+Creating or updating a post or achievement takes multipart form data with two fields: `image` (the file) and `document` (the other fields as a JSON string). The image is optional when updating.
 
-- Auto-synced repository list
-- Contribution graph visualization
-- Profile stats (followers, stars, etc.)
+**Chat**
 
-### Spotify Integration
-
-Display your music taste in real-time:
-
-```tsx
-// components/dashboard/SpotifyCard.tsx
-import { SpotifyPlayingCard } from "@/components/dashboard/SpotifyPlayingCard"
-import { SpotifyPlaylistCarousel } from "@/components/dashboard/SpotifyPlaylistCarousel"
-
-export default function SpotifySection() {
-  return (
-    <>
-      <SpotifyPlayingCard />
-      <SpotifyPlaylistCarousel />
-    </>
-  )
-}
-```
-
-**Setup:**
-
-1. Create a [Spotify Developer App](https://developer.spotify.com/dashboard)
-2. Get Client ID, Client Secret, and Refresh Token
-3. Add to `.env.local`
-
-### AI Chat Assistant
-
-Google Gemini powers an intelligent chat assistant on your portfolio:
-
-```tsx
+```jsonc
 // POST /api/chat
-const response = await fetch("/api/chat", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ message: "Tell me about your projects" }),
-})
-const { reply } = await response.json()
+{ "message": "What technologies do you use?" }
+
+// Response
+{ "text": "Mostly Next.js and TypeScript..." }
 ```
 
-The AI uses a personalized system prompt to answer questions about your portfolio, projects, and experience.
+If the first Gemini model fails, the route tries a second one before returning an error.
 
-### WakaTime & Codewars Integration
+**Contact**
 
-Track your coding activity:
-
-- **WakaTime** — Languages, projects, and time spent coding
-- **Codewars** — Challenge rating, completed katas, language leaderboards
-
-```tsx
-// components/dashboard/WakaTimeCard.tsx & CodewarsCard.tsx
-<WakaTimeWrapper />
-<CodewarsCardWrapper />
-```
-
-### Contact Form with Email
-
-Submit contact requests with automatic email delivery via Resend:
-
-```tsx
+```jsonc
 // POST /api/contact
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "subject": "Project Inquiry",
-  "message": "I'd like to discuss..."
-}
-```
-
-Responses are validated with Zod and sent to your email instantly.
-
-## Admin Dashboard
-
-Access the protected admin studio at `/admin/studio` to manage your portfolio content:
-
-- **Blog Management** — Create, edit, and publish blog posts with Markdown support
-- **View Submissions** — Review contact form submissions and comments
-- **Profile Updates** — Manage your profile information and settings
-- **Integration Status** — Monitor connected services and API status
-
-The admin dashboard requires authentication via Better Auth. Ensure you're logged in to access restricted features.
-
-## Customization
-
-### Update Your Profile
-
-Edit your profile information via MongoDB. The profile model includes:
-
-```ts
-// models/Profile.ts
-{
-  name: "Your Name",
-  headline: "Full Stack Developer",
-  location: "San Francisco, CA",
-  workStatus: "Open to opportunities",
-  bio: "I build web apps and love open source",
-  socials: {
-    github: "https://github.com/yourusername",
-    linkedin: "https://linkedin.com/in/yourprofile",
-    twitter: "https://twitter.com/yourhandle",
-    email: "you@example.com"
-  },
-  skills: ["React", "Next.js", "TypeScript", "MongoDB", "Tailwind CSS"],
-}
-```
-
-### Customize Styling
-
-Modify Tailwind configuration in [tailwind.config.ts](tailwind.config.ts):
-
-```ts
-export default {
-  theme: {
-    extend: {
-      colors: {
-        primary: "#your-color",
-        accent: "#highlight-color",
-      },
-      fontFamily: {
-        sans: ["var(--font-sans)"],
-        mono: ["var(--font-mono)"],
-      },
-    },
-  },
-}
-```
-
-### Add Blog Posts
-
-Blog posts are stored in MongoDB. Create a new blog via:
-
-1. Admin dashboard at `/admin/studio` (or manually via MongoDB)
-2. Use the [BlogForm component](components/forms/BlogForm.tsx)
-3. Write in Markdown with syntax highlighting support
-
-```ts
-// Example blog document structure
-{
-  title: "Getting Started with Next.js 16",
-  slug: "getting-started-nextjs-16",
-  content: "# Next.js 16\n\n...",
-  category: "Web Development",
-  featured: true,
-  createdAt: Date.now(),
-}
-```
-
-### Add Dashboard Cards
-
-Create new integration cards by following the component pattern:
-
-```tsx
-// components/dashboard/YourCard.tsx
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-
-export function YourIntegrationCard() {
-  const [data, setData] = useState(null)
-
-  useEffect(() => {
-    // Fetch data from API
-  }, [])
-
-  return (
-    <Card className="backdrop-blur-sm">
-      <CardHeader>
-        <CardTitle>Your Integration</CardTitle>
-      </CardHeader>
-      <CardContent>
-        {/* Render your data */}
-      </CardContent>
-    </Card>
-  )
-}
-```
-
-Then import and use in [app/dashboard/page.tsx](app/dashboard/page.tsx).
-
-## API Routes
-
-All API routes enforce request validation with Zod and return JSON responses.
-
-### GET/POST `/api/comments`
-
-Fetch or create comments with support for global and blog-specific comments.
-
-**GET Request:**
-
-```bash
-# Get global comments
-GET /api/comments?type=global
-
-# Get comments for a specific blog post
-GET /api/comments?type=blog&blogId=<blogId>
-```
-
-**GET Response:**
-
-```json
-{
-  "comments": [
-    {
-      "_id": "...",
-      "content": "Great article!",
-      "author": {
-        "name": "John Doe",
-        "email": "john@example.com"
-      },
-      "type": "blog",
-      "createdAt": "2024-01-15T10:30:00Z"
-    }
-  ]
-}
-```
-
-**POST Request:**
-
-```json
-{
-  "content": "This is a comment",
-  "type": "blog",
-  "blogId": "<blogId>"
-}
-```
-
-**POST Response:**
-
-```json
-{
-  "success": true,
-  "comment": {
-    "_id": "...",
-    "content": "This is a comment",
-    "type": "blog",
-    "createdAt": "2024-01-15T10:30:00Z"
-  }
-}
-```
-
-**Rate Limiting:** Comments are rate-limited to 30 requests per minute per IP address.
-
-### POST `/api/chat`
-
-Send a message to the AI chat assistant powered by Google Gemini.
-
-**Request:**
-
-```json
-{
-  "message": "What technologies do you use?"
-}
-```
-
-**Response:**
-
-```json
-{
-  "reply": "I use Next.js, React, TypeScript, MongoDB, and Tailwind CSS..."
-}
-```
-
-**Error Response:**
-
-```json
-{ "error": "Invalid message" }
-```
-
-### POST `/api/contact`
-
-Submit a contact form with automatic email delivery.
-
-**Request:**
-
-```json
 {
   "name": "Jane Smith",
   "email": "jane@example.com",
-  "subject": "Project Inquiry",
-  "message": "I'd like to collaborate on..."
+  "subject": "Project inquiry",
+  "message": "I'd like to work together on..."
 }
 ```
 
-**Response:**
+The body is validated with Zod. The message must be 10 to 300 characters.
 
-```json
-{ "success": true, "message": "Email sent successfully" }
-```
-
-### GET/POST `/api/blog`
-
-Fetch or create blog posts (protected with authentication).
-
-**GET Response:**
-
-```json
-{
-  "blogs": [
-    {
-      "_id": "...",
-      "title": "My First Blog",
-      "slug": "my-first-blog",
-      "content": "...",
-      "createdAt": "2024-01-15T10:30:00Z"
-    }
-  ]
-}
-```
-
-## Database
-
-This project uses **MongoDB** with **Mongoose** for schema validation and queries.
-
-### Mongoose Models
-
-#### User
-
-Manages user accounts, authentication, and sessions via Better Auth.
-
-```ts
-// models/User.ts
-{
-  email: string,
-  name: string,
-  password: string (hashed),
-  emailVerified: boolean,
-  image?: string,
-  createdAt: Date,
-  updatedAt: Date,
-}
-```
-
-#### Profile
-
-Stores user profile information and settings.
-
-#### Comments
-
-Blog post and global comments with user references.
-
-```ts
-// models/Comments.ts
-{
-  content: string,
-  blogPost: ObjectId (optional),
-  author: ObjectId (User reference),
-  type: "global" | "blog",
-  createdAt: Date,
-}
-```
-
-#### Blogs
-
-Blog posts with markdown content, categories, and metadata.
-
-#### Achievements
-
-Milestones, certifications, and accomplishments.
-
-#### Experiences
-
-Work history and professional experience.
-
-### Local MongoDB Setup
-
-**Option 1: Docker (Recommended)**
-
-```bash
-docker run -d \
-  -p 27017:27017 \
-  --name mongodb \
-  mongo:latest
-```
-
-**Option 2: MongoDB Atlas (Free)**
-
-1. Create account at [mongodb.com/atlas](https://mongodb.com/atlas)
-2. Create a free M0 cluster
-3. Get connection string and add to `.env.local`
-
-### Seeding Data
-
-Create initial data by connecting to MongoDB:
-
-```ts
-import { connectDB } from "@/lib/db"
-import Profile from "@/models/Profile"
-
-async function seed() {
-  await connectDB()
-
-  const profile = await Profile.create({
-    name: "Your Name",
-    headline: "Full Stack Developer",
-    // ... other fields
-  })
-
-  console.log("Profile created:", profile)
-}
-
-seed()
-```
+Comments are limited to 30 reads and 5 posts per minute. Rate limits are counted per IP address in memory, so they reset on restart and aren't shared between server instances.
 
 ## Development
 
-### Code Quality
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm start` | Serve the production build |
+| `npm run typecheck` | Check types |
+| `npm run format` | Format every `.ts` and `.tsx` file with Prettier |
+| `npm run lint` | Run ESLint (currently broken, see below) |
 
-This project uses modern tooling for consistency and reliability:
+- **Lint:** `npm run lint` fails with `Cannot find module 'eslint-config-next/core-web-vitals'`. The installed `eslint-config-next` is 0.2.4, which doesn't match Next.js 16.
+- **Formatting:** much of the code hasn't been formatted yet, so `npm run format` changes over 100 files. For a small change, format only what you touched: `npx prettier --write path/to/file.tsx`.
+- **Tests:** there is no automated test suite. Check changes in the browser, in both themes and at mobile and desktop widths.
 
-```bash
-# Type checking
-npm run typecheck
+The site runs on any host that supports Next.js. Set the same environment variables there, with both `BETTER_AUTH_URL` values pointing to the deployed URL.
 
-# Linting
-npm run lint
+## Making it your own
 
-# Code formatting (auto-fix)
-npm run format
+Several values are specific to this site and set in code. If you fork it, change these as well as the environment variables:
 
-# All checks before commit
-npm run typecheck && npm run lint && npm run format
-```
-
-### Project Structure Best Practices
-
-- **Server Components by Default** — Use Server Components in App Router for data fetching
-- **TypeScript Everywhere** — Full type coverage, no `any` types
-- **Component Separation** — Isolate client-side interactivity with `"use client"`
-- **Utility Functions** — Keep logic in `lib/` for reusability
-- **API Organization** — Group related API routes by feature
-
-## Deployment & Performance
-
-### Deploy to Vercel (Recommended)
-
-Vercel is the official Next.js platform with zero-config deployments:
-
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
-
-# Set environment variables in Vercel dashboard
-```
-
-[Deploy with Vercel](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)
-
-### Performance Optimizations
-
-The portfolio is pre-optimized for speed:
-
-- **Server Components** — Reduces client-side JavaScript
-- **Image Optimization** — Next.js Image component with lazy loading
-- **Dynamic Imports** — Code splitting for better initial load time
-- **Database Caching** — Mongoose query optimization
-- **CDN Integration** — Static assets served globally on Vercel
-- **Turbopack** — 5-10x faster hot module replacement during development
-
-### Security Best Practices
-
-- **Environment Variables** — Never commit `.env.local` to version control
-- **API Route Protection** — Use authentication middleware for sensitive endpoints
-- **Rate Limiting** — Comments API includes built-in rate limiting (30 req/min)
-- **CORS** — Configured for cross-origin requests
-- **Input Validation** — All user inputs validated with Zod schemas
-- **Token Refresh** — Automatic token rotation for external services
+- **Site URL and name:** [lib/seo.ts](lib/seo.ts), and the metadata and structured data in [app/layout.tsx](app/layout.tsx)
+- **GitHub account:** [lib/services/github.ts](lib/services/github.ts)
+- **Codewars and Spotify accounts:** [codewars.ts](lib/services/codewars.ts) and [spotify.ts](lib/services/spotify.ts) in `lib/services`
+- **Contact form recipient:** [app/api/contact/route.ts](app/api/contact/route.ts)
+- **Chat persona:** [app/api/chat/route.ts](app/api/chat/route.ts)
+- **Image hosts and domain redirect:** [next.config.mjs](next.config.mjs), including your Supabase hostname
+- **Local time and status lines:** [components/LocalClock.tsx](components/LocalClock.tsx)
+- **AI site map:** [app/llms.txt/route.ts](app/llms.txt/route.ts)
+- **Resume, photos, and icons:** `public/`
 
 ## Troubleshooting
 
-### Common Issues
+**The app throws "Please define the MONGODB_URI environment variable".** Add it to `.env.local`, then restart the development server.
 
-#### "Cannot find module '@/...'"
+**The home page has no intro.** The `profile` collection is empty. Add one document.
 
-This means the path alias isn't configured correctly. Ensure your `tsconfig.json` has:
+**No projects appear.** Check `GITHUB_TOKEN`, and check that every `slug` in `projects-config.ts` is a real repository. One bad slug makes the whole GitHub request fail.
 
-```json
-{
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./*"]
-    }
-  }
-}
-```
+**Spotify or WakaTime is empty.** The token is probably missing or expired. The server log shows the API's response.
 
-#### Authentication Not Working
+**Uploaded images don't load.** Add your Supabase hostname to `images.remotePatterns` in `next.config.mjs`, and check that the bucket is public.
 
-- Ensure `MONGODB_URI` is set in `.env.local`
-- Check that your MongoDB cluster has network access enabled
-- Clear browser cookies and restart the dev server
-- Verify Better Auth configuration in `lib/auth/auth.ts`
-
-### Integrations Not Showing Data
-
-- Verify all required API keys are in `.env.local`
-- Check for API rate limits on external services
-- Review browser console for error messages
-- Ensure tokens haven't expired (especially Spotify refresh token)
-
-### Build Fails
-
-- Run `npm install` again to ensure all dependencies are installed
-- Clear Next.js cache: `rm -rf .next`
-- Verify Node.js version: `node --version` (requires 18+)
-- Check for TypeScript errors: `npm run typecheck`
-
-### MongoDB Connection Issues
-
-```bash
-# Test connection string is valid
-mongosh "your-connection-string"
-
-# Ensure network access is allowed in MongoDB Atlas
-# (IP Whitelist includes your machine's IP)
-```
-
-### Port Already in Use
-
-```bash
-# Use a different port
-npm run dev -- -p 3001
-```
-
-## Quick Reference
-
-### Common Tasks
-
-| Task                     | Command             |
-| ------------------------ | ------------------- |
-| Start development server | `npm run dev`       |
-| Type checking            | `npm run typecheck` |
-| Format code              | `npm run format`    |
-| Lint code                | `npm run lint`      |
-| Build for production     | `npm run build`     |
-| Run production server    | `npm start`         |
-
-### Key Files to Edit
-
-| File                               | Purpose               |
-| ---------------------------------- | --------------------- |
-| `app/page.tsx`                     | Home page layout      |
-| `lib/constants/projects-config.ts` | Featured projects     |
-| `models/Profile.ts`                | User profile schema   |
-| `lib/services/gemini.ts`           | AI chat configuration |
-| `tailwind.config.ts`               | Theme customization   |
-
-### Environment Variables Quick Setup
-
-1. Copy `.env.example` to `.env.local` (if example exists)
-2. Add `MONGODB_URI` (required)
-3. Add optional integration keys (GitHub, Spotify, etc.)
-4. Restart dev server: `npm run dev`
+**Sign-in doesn't work.** Check that both `BETTER_AUTH_URL` values match the address in your browser, and that MongoDB accepts connections from your IP address.
 
 ## Contributing
 
-We welcome contributions! Whether it's bug fixes, feature additions, or documentation improvements, your help makes this portfolio better for everyone.
+Bug reports and pull requests are welcome.
 
-### How to Contribute
-
-1. **Fork** the repository
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. **Make your changes** and ensure code quality
-   ```bash
-   npm run format
-   npm run lint
-   npm run typecheck
-   ```
-4. **Commit with a clear message**
-   ```bash
-   git commit -m "feat: add new integration card"
-   ```
-5. **Push to your fork**
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-6. **Open a Pull Request** with a description of your changes
-
-### Development Guidelines
-
-- Use **TypeScript** for all new code
-- Follow the **existing code style** — run `npm run format` before committing
-- Keep components **small and reusable**
-- Add **proper type annotations** (no `any` types)
-- Test **responsive design** on mobile and desktop
-
-### Areas for Contribution
-
-- UI/UX improvements and design enhancements
-- New integrations (Twitch, YouTube, BookStack, etc.)
-- Better documentation and guides
-- Bug fixes and performance optimizations
-- Accessibility improvements
+1. Fork the repository and create a branch.
+2. Make your change, following [DESIGN.md](DESIGN.md) for anything visual.
+3. Run `npm run typecheck` and `npm run build`.
+4. Open a pull request that describes the change, with screenshots if it's visual.
 
 ## License
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
-
-You're free to use this portfolio as a template for your own projects!
-
----
-
-**Questions or Found an Issue?**
-
-- [Report a Bug](../../issues/new)
-- [Request a Feature](../../issues/new)
-- [Start a Discussion](../../discussions)
-- Contact via the portfolio's contact form
+MIT. You're welcome to use this as a starting point for your own site.

@@ -43,9 +43,7 @@ export default function BlogList({ blogData }: BlogDataProps) {
       </div>
 
       {/* Only show this featured section when NOT filtering */}
-      {!isFiltering && heroBlog && (
-        <BlogHero blogHero={heroBlog} recentBlogs={blogData.slice(1, 5)} />
-      )}
+      {!isFiltering && heroBlog && <BlogHero blogHero={heroBlog} />}
 
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
         {filteredBlogs.slice(0, visibleCount).map((blog, i) => (

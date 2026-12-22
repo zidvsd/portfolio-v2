@@ -20,7 +20,7 @@ export const MY_PROJECTS = [
     image: "/images/projects/taply.png",
     isFeatured: true,
   },
-    {
+  {
     name: "Waddlr",
     slug: "waddlr",
     deployUrl: "https://clubly-jet.vercel.app/login",
@@ -66,7 +66,7 @@ export const MY_PROJECTS = [
   {
     name: "Lumina Dental",
     slug: "lumina-dental",
-    deployUrl: "https://pulse-fit-theta.vercel.app/",
+    deployUrl: "https://lumina-dental-pi.vercel.app/",
     image: "/images/projects/lumina-dental.png",
   },
   {

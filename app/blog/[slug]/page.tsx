@@ -3,12 +3,18 @@ import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { SkeletonLoader } from "@/components/skeleton/SkeletonLoader"
 import RelatedBlogsSection from "@/components/sections/blog/RelatedBlogsSection"
-import BlogContentSection from "@/components/sections/blog/BlogContentSection"
+import BlogSinglePage from "@/components/blog/BlogSinglePage"
 import BlogCommentSection from "@/components/sections/blog/BlogCommentSection"
 import { getUserSession } from "@/lib/auth/auth-util"
 import type { Metadata } from "next"
 import { getBlogBySlug } from "@/lib/services/queries"
-import { pageMetadata, SITE_URL } from "@/lib/seo"
+import {
+  breadcrumbJsonLd,
+  pageMetadata,
+  PERSON_JSON_LD,
+  SITE_URL,
+} from "@/lib/seo"
+import JsonLd from "@/components/JsonLd"
 
 export async function generateMetadata({
   params,
@@ -40,6 +46,7 @@ export async function generateMetadata({
         : undefined,
     type: "article",
     publishedTime: blog.datePublished,
+    modifiedTime: blog.updatedAt,
     tags: blog.tags,
     noIndex: blog.isPublished === false,
   })
@@ -62,30 +69,32 @@ export default async function BlogPage({
   const url = `${SITE_URL}/blog/${slug}`
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: blog.title,
-    description: blog.description,
-    image: blog.coverImageUrl ? [blog.coverImageUrl] : undefined,
-    datePublished: blog.datePublished,
-    url,
-    mainEntityOfPage: url,
-    keywords: blog.tags?.join(", "),
-    articleSection: blog.category,
-    author: { "@id": `${SITE_URL}/#person`, name: "Rashid Visda", url: SITE_URL },
-    publisher: { "@id": `${SITE_URL}/#person` },
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: blog.title,
+        description: blog.description,
+        image: blog.coverImageUrl ? [blog.coverImageUrl] : undefined,
+        datePublished: blog.datePublished,
+        dateModified: blog.updatedAt ?? blog.datePublished,
+        url,
+        mainEntityOfPage: url,
+        keywords: blog.tags?.join(", "),
+        articleSection: blog.category,
+        author: PERSON_JSON_LD,
+        publisher: PERSON_JSON_LD,
+      },
+      breadcrumbJsonLd([
+        { name: "Blog", path: "/blog" },
+        { name: blog.title, path: `/blog/${slug}` },
+      ]),
+    ],
   }
 
   return (
     <div className="space-y-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <Suspense fallback={<SkeletonLoader variant="blog-content" />}>
-        <BlogContentSection blog={blog} />
-      </Suspense>
+      <JsonLd data={jsonLd} />
+      <BlogSinglePage blog={blog} />
 
       <Suspense fallback={<SkeletonLoader variant="related-blogs" />}>
         <RelatedBlogsSection blog={blog} />

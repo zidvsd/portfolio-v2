@@ -1,80 +1,84 @@
-"use client"
-
-import { formatDate } from "@/lib/utils"
-import { CalendarIcon, ClockIcon } from "@phosphor-icons/react"
+import { ViewTransition } from "react"
 import Image from "next/image"
 import { Blog } from "@/lib/types/blog"
-import { getReadingTime } from "@/lib/utils"
+import { formatDate, getReadingTime } from "@/lib/utils"
 import { parseMarkdownContent } from "@/lib/markdown-parser"
+import { Badge } from "../ui/badge"
+import BackButton from "../ui/back-button"
 
 export default function BlogSinglePage({ blog }: { blog: Blog }) {
-  if (!blog) return null
-
   const tags = Array.isArray(blog.tags) ? blog.tags : []
 
   return (
-    <div className="space-y-6">
-      <header className="flex items-center gap-4">
-        <p className="rounded-full bg-primary px-2 py-1 text-sm text-white">
-          {blog.category}
-        </p>
+    <article className="reading">
+      <div className="reading-progress" aria-hidden />
 
-        <div className="flex items-center gap-2">
-          <CalendarIcon />
-          <p className="text-sm text-muted-foreground">
-            {formatDate(blog.datePublished)}
+      <header className="space-y-4">
+        <BackButton url="/blog" label="Back to Blog" />
+        <h1 className="max-w-[24ch] text-3xl leading-tight font-bold tracking-tight text-balance md:text-4xl">
+          {blog.title}
+        </h1>
+        {blog.description && (
+          <p className="max-w-[60ch] text-lg text-pretty text-muted-foreground">
+            {blog.description}
           </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <ClockIcon />
-          <p className="text-sm text-muted-foreground">
-            {getReadingTime(blog.content ?? "")} min read
-          </p>
-        </div>
+        )}
       </header>
 
-      <h1 className="text-3xl font-bold">{blog.title}</h1>
-
-      {blog.description && <h3>{blog.description}</h3>}
-
       {blog.coverImageUrl && (
-        <div className="relative aspect-video w-full overflow-hidden rounded-xl">
-          <Image
-            src={blog.coverImageUrl}
-            alt={blog.title}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 768px) 100vw, 800px"
-          />
-        </div>
+        <ViewTransition name={`blog-${blog.slug}`} share="morph" default="none">
+          <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-md border bg-muted">
+            <Image
+              src={blog.coverImageUrl}
+              alt={blog.title}
+              fill
+              className="object-cover"
+              preload
+              sizes="(max-width: 1024px) 100vw, 940px"
+            />
+          </div>
+        </ViewTransition>
       )}
 
-      <div className="prose max-w-full space-y-4 wrap-break-word whitespace-normal">
+      <div className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,58ch)_13rem] lg:justify-between">
+        <aside className="lg:order-last">
+          <dl className="flex flex-wrap gap-x-8 gap-y-4 border-b pb-6 text-sm lg:sticky lg:top-24 lg:flex-col lg:border-b-0 lg:pt-5 lg:pb-0">
+            <div>
+              <dt className="text-muted-foreground">Published</dt>
+              <dd className="font-medium">{formatDate(blog.datePublished)}</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Reading time</dt>
+              <dd className="font-medium">
+                {getReadingTime(blog.content ?? "")} min read
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Category</dt>
+              <dd className="font-medium">{blog.category}</dd>
+            </div>
+            {tags.length > 0 && (
+              <div>
+                <dt className="mb-1.5 text-muted-foreground">Tags</dt>
+                <dd className="flex flex-wrap gap-1.5">
+                  {tags.map((tag) => (
+                    <Badge key={tag} variant="secondary">
+                      {tag}
+                    </Badge>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </aside>
+
         <div
+          className="prose min-w-0 wrap-break-word"
           dangerouslySetInnerHTML={{
             __html: parseMarkdownContent(blog.content ?? ""),
           }}
         />
       </div>
-
-      <hr className="border-border" />
-
-      {tags.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[10px] font-bold tracking-widest text-primary uppercase"
-            >
-              #{tag}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <hr className="border-border" />
-    </div>
+    </article>
   )
 }

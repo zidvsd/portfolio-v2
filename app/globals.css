@@ -48,6 +48,7 @@
   --popover-foreground: oklch(0.141 0.005 285.823);
   --primary: oklch(0.457 0.24 277.023);
   --primary-foreground: oklch(0.962 0.018 272.314);
+  --primary-text: var(--primary);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.001 286.375);
@@ -83,6 +84,8 @@
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.398 0.195 277.366);
+  /* The fill is too dark to read as text here, so `text-primary` uses this. */
+  --primary-text: var(--chart-1);
   --primary-foreground: oklch(0.962 0.018 272.314);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
@@ -137,6 +140,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --text-color-primary: var(--primary-text);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -292,7 +296,7 @@
 
 /* --- Blockquotes --- */
 .prose blockquote {
-  @apply my-6 pl-6 italic border-l-4 border-primary/40 text-zinc-600 dark:text-zinc-400;
+  @apply my-6 pl-6 italic border-l-2 border-chart-2 text-zinc-600 dark:text-zinc-400;
 }
 
 .prose strong {
@@ -329,5 +333,124 @@
 }
 
 .prose tbody tr td a {
-  @apply text-chart-3 font-medium;
+  @apply text-primary font-medium;
+}
+
+/* Fills the line beside a list as it scrolls through the viewport. Browsers
+   without scroll timelines just show the plain border. An ancestor with
+   `overflow: hidden` would capture the timeline; use `overflow-clip` there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-rail::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      left: -2px;
+      width: 2px;
+      background: var(--chart-2);
+      transform-origin: top;
+      animation: scroll-rail linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 55%;
+    }
+  }
+}
+
+@keyframes scroll-rail {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Thin bar at the top of the window that tracks how much of the parent article
+   has been read. Hidden where scroll timelines aren't supported. */
+.reading {
+  view-timeline: --reading;
+}
+
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 2px;
+    background: var(--chart-2);
+    transform-origin: left;
+    animation: reading-progress linear both;
+    animation-timeline: --reading;
+    animation-range: contain;
+  }
+}
+
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* --- Card image to page image --- */
+/* A project or blog thumbnail grows into the image on its page. */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+/* The thumbnail stays solid on top until the end, which gives the larger image
+   time to load underneath instead of fading through an empty frame. */
+::view-transition-new(.morph) {
+  animation: none;
+}
+
+::view-transition-old(.morph) {
+  z-index: 1;
+  animation: morph-out 120ms 300ms both;
+}
+
+/* The other thumbnails have nothing to turn into, so they leave right away. */
+::view-transition-old(.morph):only-child {
+  animation-delay: 0s;
+}
+
+@keyframes morph-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* --- Navigation layout switch --- */
+/* The nav morphs between sidebar, top bar and dock (see NavShell.tsx). */
+::view-transition-group(site-nav) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(site-nav),
+::view-transition-new(site-nav) {
+  height: 100%;
+  object-fit: contain;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
 }

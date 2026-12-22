@@ -4,6 +4,7 @@ import { USES } from "@/lib/constants/uses"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
 import ImageLightbox from "@/components/ImageLightbox"
+import RigViewer from "@/components/uses/RigViewer"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -19,7 +20,7 @@ const groupHasPhotos = (items: { label: string }[]) =>
   items.some((i) => photo(i.label))
 
 export const metadata: Metadata = pageMetadata({
-  title: "Uses",
+  title: "Uses: PC Build, Desk Setup & Dev Tools",
   description:
     "The PC build, peripherals, and editor setup Rashid Visda uses to write code every day.",
   path: "/uses",
@@ -35,6 +36,20 @@ export default function UsesPage() {
           with an RX 580 inside, typed on a hall-effect ND63 Pro and checked on
           a 240&nbsp;Hz panel. Here&apos;s the full list.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="text-lg font-semibold tracking-tight">
+            Take it apart
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Drag to spin it, click a part to zoom in. Modeled by hand, so the
+            layout is approximate.
+          </p>
+        </div>
+        {/* Optional: the pad's artwork, cropped to 490 x 420, for the 3D model. */}
+        <RigViewer padArt={photo("Mousepad art")} />
       </section>
 
       {USES.map((group, g) => (
@@ -61,7 +76,12 @@ export default function UsesPage() {
                   className="group flex items-center gap-4 border-b border-dashed border-border px-1 py-3 transition-colors hover:bg-muted/50"
                 >
                   {groupHasPhotos(group.items) && (
-                    <div className="relative size-14 shrink-0 overflow-hidden rounded-md bg-white ring-1 ring-border sm:size-16">
+                    <div
+                      className={cn(
+                        "relative size-14 shrink-0 overflow-hidden rounded-md ring-1 ring-border sm:size-16",
+                        img ? "bg-white" : "bg-muted"
+                      )}
+                    >
                       {img && (
                         <ImageLightbox
                           src={img}

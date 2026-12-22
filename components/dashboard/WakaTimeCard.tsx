@@ -3,11 +3,10 @@
 import { WakaTimeStats } from "@/lib/types/wakatime"
 import WakaTimeIcon from "../icons/WakaTimeIcon"
 import { formatDate } from "@/lib/utils"
-import { ArrowSquareOutIcon } from "@phosphor-icons/react"
-import { Button } from "../ui/button"
-import StatTile from "../ui/stat-title"
+import StatTile, { StatGrid } from "../ui/stat-title"
 import ListTile from "../ui/list-tile"
 import InView from "../motion/InView"
+import SectionHeader from "./SectionHeader"
 
 interface WakaTimeCardProps {
   weeklyStats: WakaTimeStats
@@ -32,62 +31,31 @@ export default function WakaTimeCard({
   const lastUpdate = formatDate(allTimeStats?.modified_at) || "—"
 
   return (
-    <InView delay={0.4} distance={4} className="flex flex-col gap-4">
-      {/* Header */}
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <WakaTimeIcon className="size-6" />
+    <InView className="space-y-6">
+      <SectionHeader
+        icon={<WakaTimeIcon className="size-6" />}
+        title="WakaTime Stats"
+        description="Coding activity over the past 7 days."
+        note={`Last Update: ${lastUpdate}`}
+        href="https://wakatime.com/zidvsd"
+        linkLabel="Open WakaTime profile"
+      />
 
-            <h1 className="text-2xl font-semibold tracking-tight">
-              WakaTime Stats
-            </h1>
-          </div>
-          <a href="https://wakatime.com/zidvsd" target="_blank">
-            <Button variant="ghost">
-              <ArrowSquareOutIcon />
-            </Button>
-          </a>
-        </div>
-        <div className="flex items-center justify-between text-muted-foreground">
-          <p>Coding activity over the past 7 days.</p>
-          <span className="text-right text-xs">Last Update: {lastUpdate}</span>
-        </div>
-      </div>
-
-      {/* Grid */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <InView delay={0.1}>
-          <StatTile label="Start Date / Joined WakaTime" value={joinedDate} />
-        </InView>
-
-        <InView delay={0.2}>
-          <StatTile label="End Date" value={endDate} />
-        </InView>
-
-        <InView delay={0.3}>
+      <div className="overflow-hidden rounded-md border bg-border">
+        <StatGrid className="rounded-none border-0 md:grid-cols-3">
+          <StatTile label="Total This Week" value={totalWeekly} highlight />
           <StatTile label="Average Daily Coding Time" value={dailyAvg} />
-        </InView>
-
-        <InView delay={0.4}>
-          <StatTile label="Total This Week" value={totalWeekly} />
-        </InView>
-
-        <InView delay={0.5}>
-          <StatTile label="Best Day" value="March 13, 2026 (4 hrs 49 mins)" />
-        </InView>
-
-        <InView delay={0.6}>
           <StatTile label="All-Time Coding" value={totalAllTime} />
-        </InView>
-
-        <InView delay={0.7}>
-          <ListTile title="Top Languages" items={languages} />
-        </InView>
-
-        <InView delay={0.8}>
-          <ListTile title="Editors" items={editors} />
-        </InView>
+          <StatTile label="Best Day" value="March 13, 2026 (4 hrs 49 mins)" />
+          <StatTile label="Start Date / Joined WakaTime" value={joinedDate} />
+          <StatTile label="End Date" value={endDate} />
+        </StatGrid>
+        {languages.length + editors.length > 0 && (
+          <div className="mt-px grid gap-px md:grid-cols-[2fr_1fr]">
+            <ListTile title="Top Languages" items={languages} />
+            <ListTile title="Editors" items={editors} />
+          </div>
+        )}
       </div>
     </InView>
   )

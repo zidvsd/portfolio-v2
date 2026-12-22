@@ -4,80 +4,105 @@ import Image from "next/image"
 import {
   ArrowSquareOutIcon,
   CertificateIcon,
-  CalendarDotsIcon,
   MedalIcon,
 } from "@phosphor-icons/react"
+import { Achievement } from "@/lib/types/achievement"
+import { cn } from "@/lib/utils"
 import { buttonVariants } from "./ui/button"
 import ImageLightbox from "./ImageLightbox"
+import Tilt from "./motion/Tilt"
+
 interface AchievementProps {
-  data: {
-    name: string
-    issuer: string
-    dateIssued: string
-    supabaseUrl: string
-    type: "certificate" | "badge"
-    alt: string
-  }
+  data: Achievement
+  /** Image beside the text instead of above it, for a card that spans the row. */
+  wide?: boolean
 }
 
-export default function AchievementCard({ data }: AchievementProps) {
-  const Icon = data.type === "certificate" ? CertificateIcon : MedalIcon
+export default function AchievementCard({ data, wide }: AchievementProps) {
+  const isCertificate = data.type === "certificate"
+  const Icon = isCertificate ? CertificateIcon : MedalIcon
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-md border bg-card/50 p-5 shadow-md transition-all hover:border-primary/50 hover:shadow-md">
-      <div className="absolute top-3 right-3 z-20">
-        <span
-          className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] font-black tracking-[0.12em] uppercase shadow-lg ring-1 backdrop-blur-sm ${
-            data.type === "certificate"
-              ? "border-blue-400/50 bg-blue-50 text-blue-700 ring-blue-200 dark:border-blue-500/50 dark:bg-blue-950/70 dark:text-blue-300 dark:ring-blue-900/50"
-              : "border-amber-400/50 bg-amber-50 text-amber-700 ring-amber-200 dark:border-amber-500/50 dark:bg-amber-950/70 dark:text-amber-300 dark:ring-amber-900/50"
-          }`}
-        >
-          <Icon size={12} weight="fill" />
-          {data.type}
-        </span>
+    <article
+      className={cn(
+        "flex h-full flex-col overflow-hidden rounded-md border bg-card/50 shadow-md",
+        wide && "md:grid md:grid-cols-[3fr_2fr]"
+      )}
+    >
+      <div
+        className={cn(
+          "relative aspect-4/3 border-b bg-muted/60",
+          wide && "md:border-r md:border-b-0"
+        )}
+      >
+        <div className="absolute inset-4 sm:inset-6">
+          <Tilt>
+            <ImageLightbox
+              src={data.supabaseUrl}
+              alt={data.alt}
+              className="flex size-full items-center justify-center"
+            >
+              <Image
+                src={data.supabaseUrl}
+                alt={data.alt}
+                width={800}
+                height={600}
+                sizes="(max-width: 768px) 100vw, 560px"
+                className="h-auto max-h-full w-auto max-w-full rounded-sm shadow-xl"
+              />
+            </ImageLightbox>
+          </Tilt>
+        </div>
       </div>
 
-      <ImageLightbox
-        src={data.supabaseUrl}
-        alt={data.alt}
-        className="relative mx-auto flex aspect-video w-full max-w-125 items-center justify-center overflow-hidden rounded-md border bg-zinc-950"
+      <div
+        className={cn(
+          "flex flex-1 flex-col justify-between gap-5 p-5",
+          wide && "md:justify-center md:p-8"
+        )}
       >
-        <Image
-          src={data.supabaseUrl}
-          alt={data.alt}
-          fill
-          sizes="(max-width: 768px) 100vw, 500px"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="hover-utility pointer-events-none absolute inset-0 bg-linear-to-t from-zinc-500/80 to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100 dark:from-zinc-950/80" />
-      </ImageLightbox>
-
-      <div className="mt-4 flex flex-1 flex-col justify-between space-y-4">
-        <div className="space-y-2">
-          <h3 className="line-clamp-2 font-semibold transition-colors group-hover:text-primary">
+        <div className="space-y-1.5">
+          <h2
+            className={cn(
+              "text-base leading-snug font-bold text-balance",
+              wide && "md:text-2xl md:tracking-tight"
+            )}
+          >
             {data.name}
-          </h3>
-
-          <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
-            <span className="min-w-0 truncate">{data.issuer}</span>
-            <span className="flex shrink-0 items-center gap-1 text-xs">
-              <CalendarDotsIcon size={12} />
-              {data.dateIssued}
+          </h2>
+          <p className="text-sm text-muted-foreground">{data.issuer}</p>
+          <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+            <span
+              className={cn(
+                "flex items-center gap-1 font-medium capitalize",
+                isCertificate
+                  ? "text-blue-700 dark:text-blue-300"
+                  : "text-amber-700 dark:text-amber-300"
+              )}
+            >
+              <Icon size={16} weight="duotone" />
+              {data.type}
             </span>
-          </div>
+            <span aria-hidden>·</span>
+            {data.dateIssued}
+          </p>
         </div>
 
         <a
           href={data.supabaseUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={buttonVariants({ size: "lg", className: "w-full gap-2" })}
+          aria-label={`View credential: ${data.name}`}
+          className={buttonVariants({
+            variant: "outline",
+            size: "lg",
+            className: "w-fit gap-2 px-3",
+          })}
         >
           View Credential
           <ArrowSquareOutIcon size={14} />
         </a>
       </div>
-    </div>
+    </article>
   )
 }

@@ -14,7 +14,7 @@ export default async function IntroSection() {
         </p>
       </div>
       <hr className="border-border" />
-      <div className="space-y-6 text-lg leading-relaxed text-muted-foreground/90">
+      <div className="max-w-[56ch] space-y-6 text-lg leading-relaxed text-pretty text-muted-foreground [&>p:first-child]:text-xl [&>p:first-child]:text-foreground">
         {profile.about?.map((paragraph: string, index: number) => (
           <p key={index}>{paragraph}</p>
         ))}

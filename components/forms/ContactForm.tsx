@@ -7,10 +7,10 @@ import { ContactSchema, ContactInput } from "@/lib/schemas/contact.schema"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Spinner } from "../ui/spinner"
-import { CircleNotchIcon } from "@phosphor-icons/react"
 
 interface ContactFormProps {
-  onSuccess: (data: ContactInput) => void
+  /** Resolves to whether the message was sent; the form is only cleared if it was. */
+  onSuccess: (data: ContactInput) => Promise<boolean>
 }
 export default function ContactForm({ onSuccess }: ContactFormProps) {
   const {
@@ -23,14 +23,13 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
   })
 
   const onSubmit = async (data: ContactInput) => {
-    await onSuccess(data)
-    reset()
+    if (await onSuccess(data)) reset()
   }
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-6 rounded-md border bg-card p-4 shadow-sm sm:p-6"
+      className="flex h-full flex-col gap-6 rounded-md border bg-card/50 p-4 shadow-sm sm:p-6"
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="space-y-2">
@@ -91,13 +90,13 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
         )}
       </div>
 
-      <div className="space-y-2">
+      <div className="flex flex-1 flex-col gap-2">
         <label htmlFor="message" className="text-sm font-medium">
           Message
         </label>
         <Textarea
           {...register("message")}
-          className={`resize-y py-4 ${errors.message ? "border border-destructive" : ""}`}
+          className={`min-h-48 flex-1 resize-y py-4 ${errors.message ? "border border-destructive" : ""}`}
           autoComplete="off"
           id="message"
           placeholder="Tell me about your project..."
@@ -112,7 +111,7 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="flex w-full gap-4 py-4 md:w-max md:px-8"
+        className="group flex w-full gap-3 py-5 text-sm md:w-max md:px-8"
       >
         {isSubmitting ? (
           <>
@@ -122,7 +121,7 @@ export default function ContactForm({ onSuccess }: ContactFormProps) {
         ) : (
           <>
             Send Message
-            <PaperPlaneRightIcon className="size-4" />
+            <PaperPlaneRightIcon className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-0.5" />
           </>
         )}
       </Button>

@@ -18,7 +18,7 @@ import { ContactInput } from "@/lib/schemas/contact.schema"
 const MapSection = dynamic(() => import("@/components/sections/MapSection"), {
   ssr: false,
   loading: () => (
-    <div className="h-75 w-full animate-pulse rounded-xl bg-muted" />
+    <div className="h-75 w-full animate-pulse rounded-md bg-muted" />
   ),
 })
 
@@ -54,11 +54,13 @@ export default function ContactSection() {
           description: "I'll get back to you as soon as possible.",
         })
       }
+      return true
     } catch (error: any) {
       const serverError =
         error.response?.data?.error || "Failed to send message"
 
       toast.error(serverError)
+      return false
     }
   }
 
@@ -66,7 +68,7 @@ export default function ContactSection() {
     <section className="space-y-6">
       <div className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight">Get in Touch</h1>
-        <p className="text-muted-foreground">
+        <p className="max-w-[65ch] text-muted-foreground">
           Have a project in mind or just want to say hi? Feel free to reach out
           through the form below or connect via my digital channels.
         </p>
@@ -84,20 +86,20 @@ export default function ContactSection() {
         {/* 40% Section: Socials & Map */}
         <div className="space-y-8 lg:col-span-4">
           <section className="space-y-4">
-            <h2 className="text-sm font-semibold text-muted-foreground uppercase">
+            <h2 className="text-lg font-semibold tracking-tight">
               Connect & Follow
             </h2>
 
-            <StaggerWrapper className="space-y-4">
+            <StaggerWrapper className="divide-y border-y">
               {socialLinks.map((link) => (
                 <StaggerItem key={link.title}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-md border bg-card p-4 shadow-sm transition-colors hover:border-primary/50 hover:bg-muted/50"
+                    className="group flex items-center gap-4 px-1 py-4 transition-colors hover:bg-muted/50"
                   >
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-muted transition-colors group-hover:text-primary">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                       <link.icon className="size-5" />
                     </div>
 

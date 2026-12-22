@@ -4,7 +4,7 @@ import { redirect } from "next/navigation"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Sign Up | Rashid Visda",
+  title: "Sign Up",
 
   description: "Create an account to access the platform.",
 

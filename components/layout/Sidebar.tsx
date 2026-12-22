@@ -1,70 +1,59 @@
 "use client"
 
-import {
-  HouseIcon,
-  UserIcon,
-  TrophyIcon,
-  CodeIcon,
-  ArticleIcon,
-  LayoutIcon,
-  EnvelopeIcon,
-  CircleIcon,
-  ArrowRightIcon,
-  ChatCenteredDotsIcon,
-  DesktopTowerIcon,
-} from "@phosphor-icons/react"
+import { ArrowRightIcon } from "@phosphor-icons/react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import navs from "@/lib/json/navs.json"
 import LogoAndAvatar from "../LogoAndAvatar"
 import ThemeToggle from "../themes/theme-toggle"
 import { cn } from "@/lib/utils"
 import { LogoutButton } from "../LogotButton"
-import { authClient } from "@/lib/auth/auth-client"
 import LocalClock from "../LocalClock"
-const IconMap: Record<string, any> = {
-  HouseIcon,
-  UserIcon,
-  TrophyIcon,
-  CodeIcon,
-  ArticleIcon,
-  LayoutIcon,
-  EnvelopeIcon,
-  CircleIcon,
-  ArrowRightIcon,
-  ChatCenteredDotsIcon,
-  DesktopTowerIcon,
-}
+import { isActiveNav, NAV_ITEMS } from "./nav-items"
 
-export default function Sidebar() {
-  const { data: session } = authClient.useSession()
+export default function Sidebar({ switcher }: { switcher: React.ReactNode }) {
   const pathname = usePathname()
+  const activeIndex = NAV_ITEMS.findIndex((nav) =>
+    isActiveNav(nav.href, pathname)
+  )
 
   return (
     <div className="flex h-full flex-col px-2">
       <div className="space-y-3">
         <LogoAndAvatar />
 
-        <div className="flex items-center justify-center self-center">
+        <div className="flex items-center justify-center gap-2 self-center">
           <ThemeToggle />
+          {switcher}
         </div>
         <hr className="border-border" />
-        <nav className="flex flex-col gap-2 pb-2">
-          {navs.map((nav) => {
-            const Icon = IconMap[nav.icon] || CircleIcon
-            const isActive =
-              nav.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(nav.href)
+        <nav
+          aria-label="Main"
+          className="relative flex flex-col gap-2 pb-2"
+          style={{ viewTransitionName: "site-nav" }}
+        >
+          {/* Slides to the active row: rows are h-9 with a gap-2 (2.75rem). */}
+          <span
+            aria-hidden
+            className={cn(
+              "absolute inset-x-0 top-0 h-9 rounded-lg bg-neutral-100 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none dark:bg-neutral-800",
+              activeIndex < 0 && "opacity-0"
+            )}
+            style={{
+              transform: `translateY(${Math.max(activeIndex, 0) * 2.75}rem)`,
+            }}
+          />
+          {NAV_ITEMS.map(({ Icon, ...nav }, index) => {
+            const isActive = index === activeIndex
 
             return (
               <Link
                 key={nav.href}
                 href={nav.href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all",
+                  "group relative flex h-9 items-center gap-3 rounded-lg px-3 text-sm transition-all",
                   isActive
-                    ? "bg-neutral-100 text-foreground dark:bg-neutral-800"
+                    ? "text-foreground"
                     : "text-foreground/70 hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
                 )}
               >
@@ -102,7 +91,7 @@ export default function Sidebar() {
         <p>Rashid Visda. All rights reserved.</p>
       </div>
 
-      {session ? <LogoutButton /> : null}
+      <LogoutButton />
     </div>
   )
 }

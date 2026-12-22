@@ -29,7 +29,13 @@ export function BlogFilterBar({
           <SearchInput onSearch={setSearchQuery} value={searchQuery} />
         </div>
         {isFiltering && (
-          <Button variant="ghost" size="sm" onClick={onClear} className="px-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onClear}
+            aria-label="Clear filters"
+            className="px-2"
+          >
             <XIcon size={20} />
           </Button>
         )}
@@ -41,6 +47,7 @@ export function BlogFilterBar({
             key={category}
             size="lg"
             variant={activeFilter === category ? "default" : "outline"}
+            aria-pressed={activeFilter === category}
             className="px-5 whitespace-nowrap"
             onClick={() => onFilterChange(category)}
           >

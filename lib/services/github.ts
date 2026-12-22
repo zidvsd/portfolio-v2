@@ -67,6 +67,17 @@ export async function getProjects() {
                 color
               }
             }
+            defaultBranchRef {
+              target {
+                ... on Commit {
+                  history(first: 1, path: "README.md") {
+                    nodes {
+                      committedDate
+                    }
+                  }
+                }
+              }
+            }
           }
         `
       }).join("\n")
@@ -106,6 +117,9 @@ export async function getProjects() {
             image: project.image || null,
             stars: githubData?.stargazerCount || 0,
             languages: githubData?.languages?.nodes || [],
+            readmeUpdatedAt:
+              githubData?.defaultBranchRef?.target?.history?.nodes?.[0]
+                ?.committedDate || null,
           }
         })
       } catch (error) {
@@ -113,7 +127,7 @@ export async function getProjects() {
         return []
       }
     },
-    ["featured-projects-v2"],
+    ["featured-projects-v3"],
     { tags: ["github"], revalidate: 60 }
   )()
 }

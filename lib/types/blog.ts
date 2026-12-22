@@ -1,9 +1,5 @@
 export type BlogCategory =
-  | "Development"
-  | "Gaming"
-  | "Music"
-  | "General"
-  | "All"
+  "Development" | "Gaming" | "Music" | "General" | "All"
 
 export interface Blog {
   _id: string
@@ -19,8 +15,9 @@ export interface Blog {
   tags: string[]
 
   datePublished: string
+  updatedAt?: string
   isPublished: boolean
   readingTime?: string
 }
 
-export type CreateBlogInput = Omit<Blog, "_id" | "datePublished">
+export type CreateBlogInput = Omit<Blog, "_id" | "datePublished" | "updatedAt">

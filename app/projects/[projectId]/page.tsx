@@ -2,11 +2,14 @@ import { Metadata } from "next"
 import { getRepoDetails } from "@/lib/services/github"
 import { notFound } from "next/navigation"
 import { MY_PROJECTS } from "@/lib/constants/projects-config"
-import { Suspense } from "react"
-import BackButton from "@/components/ui/back-button"
-import ProjectDetailSection from "@/components/sections/projects/ProjectDetailSection"
-import { SkeletonLoader } from "@/components/skeleton/SkeletonLoader"
-import { pageMetadata } from "@/lib/seo"
+import ProjectDetail from "@/components/ProjectDetail"
+import {
+  breadcrumbJsonLd,
+  pageMetadata,
+  PERSON_JSON_LD,
+  SITE_URL,
+} from "@/lib/seo"
+import JsonLd from "@/components/JsonLd"
 
 interface ProjectDetailPageProps {
   params: Promise<{ projectId: string }>
@@ -36,6 +39,8 @@ export const generateMetadata = async ({
       `${name}, a full-stack web development project by Rashid Visda built with React and Next.js.`,
     path: `/projects/${projectId}`,
     image: config?.image,
+    // Any repo name resolves here; only the curated projects belong in search.
+    noIndex: !config,
   })
 }
 
@@ -48,25 +53,38 @@ const ProjectDetailPage = async ({ params }: ProjectDetailPageProps) => {
 
   if (!githubData) notFound()
 
+  const name = projectConfig?.name || githubData.name || "Project Details"
+  const path = `/projects/${projectId}`
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        name,
+        description: githubData.description ?? undefined,
+        url: `${SITE_URL}${path}`,
+        codeRepository: githubData.githubUrl,
+        programmingLanguage: githubData.language ?? undefined,
+        image: projectConfig?.image && `${SITE_URL}${projectConfig.image}`,
+        dateCreated: githubData.created_at,
+        author: PERSON_JSON_LD,
+      },
+      breadcrumbJsonLd([
+        { name: "Projects", path: "/projects" },
+        { name, path },
+      ]),
+    ],
+  }
+
   return (
     <div>
-      <div className="mb-6">
-        <BackButton />
-      </div>
-
-      <div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-          {projectConfig?.name || githubData.name || "Project Details"}
-        </h1>
-      </div>
-
-      <Suspense fallback={<SkeletonLoader variant="project-detail" />}>
-        <ProjectDetailSection
-          projectId={projectId}
-          projectConfig={projectConfig}
-          githubData={githubData}
-        />
-      </Suspense>
+      <JsonLd data={jsonLd} />
+      <ProjectDetail
+        {...githubData}
+        name={name}
+        slug={projectId}
+        image={projectConfig?.image}
+      />
     </div>
   )
 }

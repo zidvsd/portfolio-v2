@@ -1,6 +1,6 @@
-import { getBlogBySlug, getRelatedBlogs } from "@/lib/services/queries"
+import { getRelatedBlogs } from "@/lib/services/queries"
 import BlogCard from "@/components/blog/BlogCard"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr"
 import Link from "next/link"
 import InView from "@/components/motion/InView"
@@ -13,14 +13,17 @@ export default async function RelatedBlogsSection({ blog }: { blog: Blog }) {
   if (relatedBlogs.length === 0) return null
 
   return (
-    <section className="border-border">
+    <section className="space-y-6 border-t pt-8">
       <div className="flex items-center justify-between">
-        <h3 className="mb-8 text-xl font-bold">More in {blog.category}</h3>
-        <Link href="/blog">
-          <Button variant="ghost">
-            View More
-            <ArrowRightIcon className="ml-2" />
-          </Button>
+        <h2 className="text-lg font-semibold tracking-tight">
+          More in {blog.category}
+        </h2>
+        <Link
+          href="/blog"
+          className={buttonVariants({ variant: "ghost", size: "lg" })}
+        >
+          View More
+          <ArrowRightIcon />
         </Link>
       </div>
       <InView className="grid grid-cols-1 gap-6 md:grid-cols-2">

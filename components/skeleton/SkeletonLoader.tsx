@@ -6,7 +6,6 @@ interface SkeletonLoaderProps {
     | "projects-carousel"
     | "projects-grid"
     | "blog-list"
-    | "blog-content"
     | "related-blogs"
     | "achievement"
     | "about"
@@ -14,9 +13,20 @@ interface SkeletonLoaderProps {
     | "github-card"
     | "codewars-card"
     | "wakatime-card"
-    | "project-detail"
     | "chat"
     | "comments"
+}
+
+function DashboardHeaderSkeleton() {
+  return (
+    <div className="flex items-center gap-3">
+      <Skeleton className="size-10 rounded-lg" />
+      <div className="space-y-2">
+        <Skeleton className="h-5 w-40" />
+        <Skeleton className="h-4 w-64" />
+      </div>
+    </div>
+  )
 }
 
 export function SkeletonLoader({ variant }: SkeletonLoaderProps) {
@@ -105,24 +115,12 @@ export function SkeletonLoader({ variant }: SkeletonLoaderProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <Skeleton className="aspect-video w-full rounded-xl" />
-              <div className="mt-4 space-y-2">
-                <Skeleton className="h-8 w-3/4" />
-                <Skeleton className="h-4 w-full" />
-              </div>
-            </div>
-            <div className="hidden space-y-4 lg:col-span-4 lg:block">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="flex gap-4">
-                  <Skeleton className="h-20 w-20 shrink-0 rounded-md" />
-                  <div className="w-full space-y-2">
-                    <Skeleton className="h-4 w-full" />
-                    <Skeleton className="h-3 w-1/2" />
-                  </div>
-                </div>
-              ))}
+          <div className="grid overflow-hidden rounded-md border md:grid-cols-[3fr_2fr]">
+            <Skeleton className="aspect-video rounded-none md:aspect-auto md:min-h-80" />
+            <div className="space-y-4 p-5 md:p-8">
+              <Skeleton className="h-8 w-3/4" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-5/6" />
             </div>
           </div>
 
@@ -140,31 +138,6 @@ export function SkeletonLoader({ variant }: SkeletonLoaderProps) {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      )
-
-    case "blog-content":
-      return (
-        <div className="space-y-8">
-          <div className="space-y-4">
-            <Skeleton className="h-4 w-24" />
-            <Skeleton className="h-12 w-3/4" />
-            <div className="flex gap-4">
-              <Skeleton className="h-10 w-10 rounded-full" />
-              <Skeleton className="h-10 w-32" />
-            </div>
-          </div>
-
-          <Skeleton className="aspect-video w-full rounded-2xl" />
-
-          <div className="space-y-4">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-[90%]" />
-            <Skeleton className="h-32 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-[85%]" />
           </div>
         </div>
       )
@@ -197,30 +170,12 @@ export function SkeletonLoader({ variant }: SkeletonLoaderProps) {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="relative flex flex-col overflow-hidden rounded-md border p-5 shadow-md"
-              >
-                <div className="absolute top-3 right-3 z-20">
-                  <Skeleton className="h-6 w-20 rounded-full" />
-                </div>
-
-                <Skeleton className="aspect-video w-full rounded-t-lg" />
-
-                <div className="mt-4 flex flex-1 flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="space-y-2">
-                      <Skeleton className="h-5 w-full" />
-                      <Skeleton className="h-5 w-2/3" />
-                    </div>
-
-                    <div className="flex items-center justify-between pt-1">
-                      <Skeleton className="h-4 w-24" />
-                      <Skeleton className="h-3 w-16" />
-                    </div>
-                  </div>
-
-                  <Skeleton className="h-11 w-full rounded-md" />
+              <div key={i} className="overflow-hidden rounded-md border">
+                <Skeleton className="aspect-4/3 rounded-none" />
+                <div className="space-y-2 p-5">
+                  <Skeleton className="h-5 w-2/3" />
+                  <Skeleton className="h-4 w-1/2" />
+                  <Skeleton className="mt-5 h-8 w-32" />
                 </div>
               </div>
             ))}
@@ -285,34 +240,12 @@ export function SkeletonLoader({ variant }: SkeletonLoaderProps) {
     case "spotify-card":
       return (
         <div className="space-y-6">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Skeleton className="size-10 rounded-lg" />
-                <Skeleton className="h-8 w-48" />
-              </div>
-              <Skeleton className="h-9 w-9" />
-            </div>
-            <Skeleton className="h-5 w-72" />
-          </div>
-
-          <div className="flex items-center gap-4 rounded-xl border p-4">
-            <Skeleton className="size-16 rounded-md md:size-20" />
-            <div className="flex-1 space-y-2">
-              <Skeleton className="h-5 w-1/2" />
-              <Skeleton className="h-4 w-1/3" />
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <div className="flex gap-4 overflow-hidden">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="min-w-37.5 space-y-2">
-                  <Skeleton className="aspect-square w-full rounded-xl" />
-                  <Skeleton className="h-4 w-24" />
-                </div>
-              ))}
-            </div>
+          <DashboardHeaderSkeleton />
+          <Skeleton className="h-36 w-full sm:h-44" />
+          <div className="flex gap-4 overflow-hidden">
+            {[1, 2, 3, 4].map((i) => (
+              <Skeleton key={i} className="h-64 min-w-44 flex-1" />
+            ))}
           </div>
         </div>
       )
@@ -320,66 +253,13 @@ export function SkeletonLoader({ variant }: SkeletonLoaderProps) {
     case "github-card":
       return (
         <div className="space-y-6">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Skeleton className="size-6 rounded-full" />
-                <Skeleton className="h-8 w-38" />
-              </div>
-              <Skeleton className="h-9 w-9 rounded-md" />
-            </div>
-            <Skeleton className="h-5 w-full max-w-125" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-6">
-            {[...Array(2)].map((_, i) => (
-              <div key={i} className="col-span-1 md:col-span-3">
-                <div className="flex items-center gap-3 rounded-xl border p-4">
-                  <Skeleton className="size-9 rounded-full" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-3 w-16" />
-                    <Skeleton className="h-5 w-24" />
-                  </div>
-                </div>
-              </div>
+          <DashboardHeaderSkeleton />
+          <Skeleton className="h-52 w-full" />
+          <Skeleton className="h-40 w-full md:h-24" />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {[1, 2, 3, 4].map((i) => (
+              <Skeleton key={i} className="h-36" />
             ))}
-
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="col-span-1 last:col-span-2 md:col-span-2">
-                <div className="flex items-center gap-3 rounded-xl border p-4">
-                  <Skeleton className="size-9 rounded-full" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-3 w-12" />
-                    <Skeleton className="h-5 w-16" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <Skeleton className="h-40 w-full rounded-xl border" />
-
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Skeleton className="size-6 rounded" />
-              <Skeleton className="h-6 w-40" />
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-40 space-y-4 rounded-xl border p-5">
-                  <div className="space-y-2">
-                    <Skeleton className="h-5 w-1/2" />
-                    <Skeleton className="h-4 w-full" />
-                    <Skeleton className="h-4 w-3/4" />
-                  </div>
-                  <div className="flex gap-4">
-                    <Skeleton className="h-4 w-16" />
-                    <Skeleton className="h-4 w-12" />
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       )
@@ -387,110 +267,19 @@ export function SkeletonLoader({ variant }: SkeletonLoaderProps) {
     case "codewars-card":
       return (
         <div className="space-y-6">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Skeleton className="size-12 rounded-lg" />
-                <Skeleton className="h-8 w-48" />
-              </div>
-              <Skeleton className="h-9 w-9 rounded-md" />
-            </div>
-            <Skeleton className="h-5 w-64" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-6">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="col-span-1 md:col-span-3">
-                <div className="flex items-center gap-3 rounded-xl border p-4">
-                  <Skeleton className="size-9 rounded-full" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-3 w-16" />
-                    <Skeleton className="h-5 w-24" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-3">
-            <Skeleton className="h-3 w-20" />
-            <div className="flex flex-wrap gap-2">
-              {[...Array(6)].map((_, i) => (
-                <Skeleton key={i} className="h-6 w-16 rounded-full" />
-              ))}
-            </div>
-          </div>
+          <DashboardHeaderSkeleton />
+          <Skeleton className="h-40 w-full md:h-24" />
         </div>
       )
 
     case "wakatime-card":
       return (
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Skeleton className="size-6 rounded-full" />
-                <Skeleton className="h-8 w-48" />
-              </div>
-              <Skeleton className="h-9 w-9" />
-            </div>
-            <Skeleton className="h-4 w-64" />
-          </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {[...Array(8)].map((_, i) => (
-              <Skeleton key={i} className="h-24 w-full rounded-xl border" />
-            ))}
-          </div>
+        <div className="space-y-6">
+          <DashboardHeaderSkeleton />
+          <Skeleton className="h-96 w-full" />
         </div>
       )
 
-    case "project-detail":
-      return (
-        <div className="mt-2 space-y-6">
-          <div className="space-y-2">
-            <Skeleton className="h-4 w-full max-w-xl" />
-          </div>
-
-          <div className="flex items-center justify-between gap-6 border-y border-border/50 py-4">
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-5 w-24" />
-              <Skeleton className="h-5 w-24" />
-            </div>
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-5 w-24" />
-              <Skeleton className="h-5 w-24" />
-            </div>
-          </div>
-
-          <Skeleton className="aspect-video w-full rounded-lg" />
-
-          <div className="space-y-10 pt-4">
-            <div className="space-y-4">
-              <Skeleton className="h-8 w-48" />
-              <div className="space-y-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-[60%]" />
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <Skeleton className="h-8 w-40" />
-              <div className="grid grid-cols-1 gap-3">
-                <Skeleton className="h-12 w-full rounded-md" />
-                <Skeleton className="h-12 w-full rounded-md" />
-                <Skeleton className="h-12 w-full rounded-md" />
-                <Skeleton className="h-12 w-full rounded-md" />
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <Skeleton className="h-8 w-32" />
-              <Skeleton className="h-24 w-full rounded-md" />
-            </div>
-          </div>
-        </div>
-      )
     case "chat":
       return (
         <div className="space-y-6">

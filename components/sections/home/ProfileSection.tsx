@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Suspense } from "react"
-import NowStrip from "./NowStrip"
+import NowStrip, { getTrack } from "./NowStrip"
+import HeroRig from "./HeroRig"
 import Link from "next/link"
 
 import {
@@ -79,12 +80,29 @@ export default async function ProfileSection() {
           </div>
         </div>
         {/* Bio: Adjusted line-height for better mobile readability */}
-        <p className="max-w-[70ch] text-base leading-relaxed text-muted-foreground md:text-lg md:leading-8">
-          {profile.bio}
-        </p>
-        <Suspense fallback={null}>
-          <NowStrip />
-        </Suspense>
+        <div className="@container">
+          <div className="grid grid-cols-1 items-center gap-x-6 gap-y-8 @3xl:grid-cols-[minmax(0,1fr)_27rem]">
+            <div className="space-y-6">
+              <p className="max-w-[70ch] text-base leading-relaxed text-muted-foreground md:text-lg md:leading-8">
+                {profile.bio}
+              </p>
+              <Suspense fallback={null}>
+                <NowStrip />
+              </Suspense>
+            </div>
+            <Link
+              href="/uses"
+              className="group mx-auto block w-full max-w-md rounded-lg text-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground @3xl:-mt-4"
+            >
+              <Suspense fallback={<HeroRig />}>
+                <LiveHeroRig />
+              </Suspense>
+              <span className="underline-offset-4 group-hover:underline">
+                Take my rig apart
+              </span>
+            </Link>
+          </div>
+        </div>
       </section>
 
       <hr className="border-border" />
@@ -110,6 +128,10 @@ export default async function ProfileSection() {
       </section>
     </div>
   )
+}
+
+async function LiveHeroRig() {
+  return <HeroRig track={await getTrack()} />
 }
 
 function SocialLink({

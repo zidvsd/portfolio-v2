@@ -3,7 +3,6 @@
 import { useToggle } from "@uidotdev/usehooks"
 import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
-import navs from "@/lib/json/navs.json"
 import { Button } from "@base-ui/react"
 import { cn } from "@/lib/utils"
 import StaggerWrapper from "../motion/StaggerWrapper"
@@ -12,36 +11,8 @@ import { authClient } from "@/lib/auth/auth-client"
 import Image from "next/image"
 import { toast } from "sonner"
 import { AnimatePresence, motion } from "motion/react"
-import {
-  HouseIcon,
-  UserIcon,
-  TrophyIcon,
-  CodeIcon,
-  ArticleIcon,
-  LayoutIcon,
-  EnvelopeIcon,
-  CircleIcon,
-  ArrowRightIcon,
-  ListIcon,
-  XIcon,
-  ChatCenteredDotsIcon,
-  SignOutIcon,
-  DesktopTowerIcon,
-} from "@phosphor-icons/react"
-
-const IconMap: Record<string, any> = {
-  HouseIcon,
-  UserIcon,
-  TrophyIcon,
-  CodeIcon,
-  ArticleIcon,
-  LayoutIcon,
-  EnvelopeIcon,
-  CircleIcon,
-  ArrowRightIcon,
-  ChatCenteredDotsIcon,
-  DesktopTowerIcon,
-}
+import { ListIcon, SignOutIcon, XIcon } from "@phosphor-icons/react"
+import { isActiveNav, NAV_ITEMS } from "./nav-items"
 
 export default function MobileMenuDrawer({ user }: { user: any }) {
   const [isOpen, toggleMenu] = useToggle(false)
@@ -92,12 +63,8 @@ export default function MobileMenuDrawer({ user }: { user: any }) {
             <hr className="border-border pb-2" />
 
             <StaggerWrapper delayStep={0.1} className="flex flex-col gap-1">
-              {navs.map((nav) => {
-                const Icon = IconMap[nav.icon] || CircleIcon
-                const isActive =
-                  nav.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(nav.href)
+              {NAV_ITEMS.map(({ Icon, ...nav }) => {
+                const isActive = isActiveNav(nav.href, pathname)
 
                 return (
                   <StaggerItem key={nav.href}>
