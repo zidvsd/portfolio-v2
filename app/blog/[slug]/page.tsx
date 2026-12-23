@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   const blog = await getBlogBySlug(slug)
 
-  if (!blog) {
+  if (!blog || blog.isPublished === false) {
     return {
       title: "Blog Not Found",
       description: "The requested blog post does not exist.",
@@ -48,7 +48,6 @@ export async function generateMetadata({
     publishedTime: blog.datePublished,
     modifiedTime: blog.updatedAt,
     tags: blog.tags,
-    noIndex: blog.isPublished === false,
   })
 }
 
@@ -64,7 +63,7 @@ export default async function BlogPage({
     getBlogBySlug(slug),
   ])
 
-  if (!blog) notFound()
+  if (!blog || blog.isPublished === false) notFound()
 
   const url = `${SITE_URL}/blog/${slug}`
   const jsonLd = {

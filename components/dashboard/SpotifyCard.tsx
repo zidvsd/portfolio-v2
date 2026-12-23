@@ -5,10 +5,15 @@ import { SpotifyPlaylistCarousel } from "./SpotifyPlaylistCarousel"
 import InView from "../motion/InView"
 import SectionHeader from "./SectionHeader"
 
+// Public on Spotify, but left off the site.
+const HIDDEN_PLAYLISTS = ["7979UJyfL1Apcs9mJjp3we"]
+
 export default async function SpotifyCard() {
   const playlistsRes = await getUserPlaylist()
   const spotifyPlaylists =
-    playlistsRes?.items?.filter((p: any) => p.public === true) || []
+    playlistsRes?.items?.filter(
+      (p: any) => p.public === true && !HIDDEN_PLAYLISTS.includes(p.id)
+    ) || []
 
   return (
     <InView className="space-y-6">

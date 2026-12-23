@@ -16,7 +16,7 @@ export default async function WakaTimeCardWrapper() {
   const allTimeStats = {
     ...weeklyData,
     ...allTimeRaw,
-    human_readable_total: allTimeRaw?.text || "0 hrs",
+    human_readable_total: allTimeRaw?.text || "—",
   }
 
   return <WakaTimeCard weeklyStats={weeklyData} allTimeStats={allTimeStats} />
