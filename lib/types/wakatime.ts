@@ -23,6 +23,7 @@ export interface WakaTimeStats {
   human_readable_total_including_other_language?: string;
   languages: WakaTimeLanguage[];
   modified_at: string;
+  best_day?: { date: string; text: string };
 
   range?: {
     start_date?: string;

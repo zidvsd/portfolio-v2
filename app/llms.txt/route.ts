@@ -60,7 +60,7 @@ ${posts.length ? `\n## Blog posts\n\n${posts.join("\n")}\n` : ""}
 ## Links
 
 - [GitHub](https://github.com/zidvsd)
-- [LinkedIn](https://www.linkedin.com/in/rashidvisda)
+- [LinkedIn](https://www.linkedin.com/in/rashid-visda)
 - [Resume (PDF)](${SITE_URL}/Rashid_Visda_Resume.pdf)
 `
 

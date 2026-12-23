@@ -33,7 +33,7 @@ const socialLinks = [
     title: "LinkedIn",
     description:
       "Connect with me for professional networking and opportunities.",
-    href: "https://linkedin.com/in/Rashid-Visda",
+    href: "https://www.linkedin.com/in/rashid-visda",
     icon: LinkedinLogoIcon,
   },
   {
